@@ -1,3 +1,4 @@
+import React from 'react';
 import {useEffect,useState,useRef} from 'react';import {motion,useMotionValue,useSpring,useScroll,AnimatePresence,useInView,animate} from 'framer-motion';
 export function Cursor(){const x=useMotionValue(-50),y=useMotionValue(-50),sx=useSpring(x,{damping:25,stiffness:300}),sy=useSpring(y,{damping:25,stiffness:300});
   useEffect(()=>{const f=e=>{x.set(e.clientX-14);y.set(e.clientY-14)};addEventListener('mousemove',f);return()=>removeEventListener('mousemove',f)},[]);

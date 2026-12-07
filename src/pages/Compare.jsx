@@ -1,3 +1,4 @@
+import React from 'react';
 import {Link} from 'react-router-dom';import {useStore} from '../store.jsx';
 const R=[['State',c=>c.state],['Stream',c=>c.stream],['Rating',c=>'★ '+c.rating],['Fees',c=>'₹'+c.fees+' Lacs'],['Courses',c=>c.courses.join(', ')],['Scholarship',c=>c.scholarship]];
 export default function Compare(){const {compare,toggle,user}=useStore();

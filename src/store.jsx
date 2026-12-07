@@ -1,4 +1,4 @@
-import {createContext,useContext,useState,useEffect} from 'react';
+import React,{createContext,useContext,useState,useEffect} from 'react';
 const Ctx=createContext();export const useStore=()=>useContext(Ctx);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 export function StoreProvider({children}){

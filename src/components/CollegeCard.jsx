@@ -1,3 +1,4 @@
+import React from 'react';
 import {Link} from 'react-router-dom';import {motion} from 'framer-motion';import {useStore} from '../store.jsx';import Photo,{Logo} from './Photo.jsx';import {details} from '../detail.js';
 export default function CollegeCard({c,match,i=0,v}){const {compare,toggle}=useStore();const d=details(c);
   return <motion.div className={'cc'+(v?' v':'')} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:(i%4)*.05}} whileHover={{y:-3}}>

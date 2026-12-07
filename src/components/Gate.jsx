@@ -1,3 +1,4 @@
+import React from 'react';
 import {useState} from 'react';import {motion,AnimatePresence} from 'framer-motion';import {useStore} from '../store.jsx';
 const STREAMS=['Engineering','MBA','Medical','Law','Design','Commerce','Arts'];
 export default function Gate(){const {user,setUser,gate,setGate}=useStore();const [step,setStep]=useState(1);const [f,setF]=useState({mobile:'',stream:'Engineering',prog:'',mode:'Full-time',loc:'',tc:false,otp:''});

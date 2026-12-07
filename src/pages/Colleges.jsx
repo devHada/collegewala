@@ -1,3 +1,4 @@
+import React from 'react';
 import {useEffect,useState,useMemo} from 'react';import {useSearchParams} from 'react-router-dom';import {fetchUnis} from '../api.js';import {useStore} from '../store.jsx';import CollegeCard from '../components/CollegeCard.jsx';
 const S=['','Engineering','MBA','Medical','Law','Design','Commerce','Arts'];
 export default function Colleges(){const [sp,setSp]=useSearchParams();const {user}=useStore();const [all,setAll]=useState([]);const [load,setLoad]=useState(true);const [n,setN]=useState(24);

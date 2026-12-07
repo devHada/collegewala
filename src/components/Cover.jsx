@@ -1,3 +1,4 @@
+import React from 'react';
 const P=[['#6B1325','#C2410C'],['#1e3a5f','#6B1325'],['#4F0D1B','#B45309'],['#14532d','#6B1325'],['#312e81','#9d174d'],['#7c2d12','#4F0D1B']];
 export default function Cover({c,tall}){const h=[...c.name].reduce((a,x)=>a+x.charCodeAt(0),0),[a,b]=P[h%P.length];
   return <div className={'cover'+(tall?' tall':'')} style={{background:`linear-gradient(135deg,${a},${b})`}}>
