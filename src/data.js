@@ -1,0 +1,43 @@
+// Indicative demo data (fees in ₹ Lacs, total course fee). Verify on official sites before real use.
+const R=[
+['IIT Delhi','IITD','New Delhi','Delhi','Engineering',11.7,4.9,1961,['B.Tech CSE','B.Tech EE','M.Tech'],'Merit-cum-Means: up to 100% tuition waiver','https://home.iitd.ac.in'],
+['IIT Bombay','IITB','Mumbai','Maharashtra','Engineering',11.9,4.9,1958,['B.Tech CSE','B.Tech Mech','M.Tech'],'Merit-cum-Means waiver','https://www.iitb.ac.in'],
+['IIT Madras','IITM','Chennai','Tamil Nadu','Engineering',10.5,4.9,1959,['B.Tech CSE','B.Tech Aero','M.Tech'],'Merit-cum-Means waiver','https://www.iitm.ac.in'],
+['IIT Kanpur','IITK','Kanpur','Uttar Pradesh','Engineering',10.3,4.8,1959,['B.Tech CSE','B.Tech EE'],'Merit-cum-Means waiver','https://www.iitk.ac.in'],
+['IIT Kharagpur','IITKGP','Kharagpur','West Bengal','Engineering',10.2,4.8,1951,['B.Tech CSE','B.Arch'],'Merit-cum-Means waiver','https://www.iitkgp.ac.in'],
+['Indian Institute of Science','IISc','Bengaluru','Karnataka','Engineering',3.5,4.9,1909,['B.Sc Research','M.Tech','PhD'],'KVPY/INSPIRE fellowships','https://iisc.ac.in'],
+['BITS Pilani','BITS','Pilani','Rajasthan','Engineering',20,4.7,1964,['B.E. CSE','B.E. ECE','M.Sc'],'Merit scholarships 25–100%','https://www.bits-pilani.ac.in'],
+['VIT Vellore','VIT','Vellore','Tamil Nadu','Engineering',15,4.4,1984,['B.Tech CSE','B.Tech ECE','MBA'],'VITEEE rank-based waiver','https://vit.ac.in'],
+['Chandigarh University','CU','Mohali','Punjab','Engineering',20,4.4,2012,['BE CSE','BE ECE','MBA'],'Merit scholarship 10–100%','https://www.cuchd.in'],
+['IIM Ahmedabad','IIMA','Ahmedabad','Gujarat','MBA',27.5,4.9,1961,['PGP','PGP-FABM'],'Need-based fee waiver up to 100%','https://www.iima.ac.in'],
+['IIM Bangalore','IIMB','Bengaluru','Karnataka','MBA',26,4.9,1973,['PGP','PGPEM'],'Need-based financial aid','https://www.iimb.ac.in'],
+['IIM Calcutta','IIMC','Kolkata','West Bengal','MBA',25,4.9,1961,['PGP','PGPEX'],'Need-based aid available','https://www.iimcal.ac.in'],
+['XLRI Jamshedpur','XLRI','Jamshedpur','Jharkhand','MBA',24,4.7,1949,['PGDM BM','PGDM HRM'],'Merit & need-based aid','https://www.xlri.ac.in'],
+['Indian School of Business','ISB','Hyderabad','Telangana','MBA',41,4.8,2001,['PGP'],'Merit scholarships','https://www.isb.edu'],
+['AIIMS Delhi','AIIMS','New Delhi','Delhi','Medical',0.03,4.9,1956,['MBBS','B.Sc Nursing'],'Govt. subsidised fees','https://www.aiims.edu'],
+['Christian Medical College','CMC','Vellore','Tamil Nadu','Medical',3.5,4.8,1900,['MBBS','MD'],'Need-based aid','https://www.cmch-vellore.edu'],
+['Maulana Azad Medical College','MAMC','New Delhi','Delhi','Medical',0.13,4.9,1958,['MBBS','MD'],'Govt. fee subsidy','https://www.mamc.ac.in'],
+['National Law School of India University','NLSIU','Bengaluru','Karnataka','Law',15.6,4.9,1986,['BA LLB (Hons)','LLM'],'Merit-cum-means scholarships','https://www.nls.ac.in'],
+['National Law University Delhi','NLUD','New Delhi','Delhi','Law',13,4.7,2008,['BA LLB (Hons)','LLM'],'Merit scholarships','https://nludelhi.ac.in'],
+['National Institute of Design','NID','Ahmedabad','Gujarat','Design',14,4.7,1961,['B.Des','M.Des'],'Institute scholarships for top ranks','https://www.nid.edu'],
+['NIFT Delhi','NIFT','New Delhi','Delhi','Design',12,4.4,1986,['B.Des','B.F.Tech','M.F.M'],'Govt. & merit awards','https://nift.ac.in'],
+['School of Planning and Architecture','SPA','New Delhi','Delhi','Design',7.7,4.2,1941,['B.Arch','M.Plan'],'Govt. merit awards','https://spa.ac.in'],
+['Shri Ram College of Commerce','SRCC','New Delhi','Delhi','Commerce',1.3,4.5,1926,['B.Com (Hons)','B.A. Eco'],'DU merit scholarships','https://www.srcc.edu'],
+['Christ University','CHRIST','Bengaluru','Karnataka','Commerce',6,4.3,1969,['BBA','B.Com','BA'],'Merit scholarships','https://christuniversity.in'],
+["St. Stephen's College",'SSC','New Delhi','Delhi','Arts',1.5,4.6,1881,['BA (Hons)','B.Sc'],'Merit & need-based aid','https://www.ststephens.edu'],
+['Lady Shri Ram College','LSR','New Delhi','Delhi','Arts',1.2,4.6,1956,['BA (Hons)','B.Com'],'DU merit scholarships','https://lsr.edu.in'],
+['Jawaharlal Nehru University','JNU','New Delhi','Delhi','Arts',0.6,4.5,1969,['BA (Hons)','MA','PhD'],'Merit-cum-Means scholarship','https://www.jnu.ac.in'],
+['Manipal Academy of Higher Education','MAHE','Manipal','Karnataka','Engineering',18,4.4,1953,['B.Tech','MBBS','BBA'],'Merit scholarships','https://manipal.edu'],
+['Anna University','AU','Chennai','Tamil Nadu','Engineering',3,4.3,1978,['B.E.','M.E.'],'TN govt. scholarships','https://www.annauniv.edu'],
+];
+const A=[
+['MIT','MIT','Cambridge','United States','Engineering',90,4.9,1861,['BS CS','MS','PhD'],'Need-based aid','https://www.mit.edu'],
+['Stanford University','SU','Stanford','United States','Engineering',95,4.9,1885,['BS','MS','MBA'],'Need-based aid','https://www.stanford.edu'],
+['University of Oxford','OXF','Oxford','United Kingdom','Arts',60,4.9,1096,['BA','MSc','DPhil'],'Rhodes & Clarendon scholarships','https://www.ox.ac.uk'],
+['University of Cambridge','CAM','Cambridge','United Kingdom','Arts',58,4.9,1209,['BA','MPhil','PhD'],'Gates Cambridge scholarship','https://www.cam.ac.uk'],
+['University of Toronto','UofT','Toronto','Canada','Engineering',45,4.6,1827,['BSc','M.Eng'],'Lester B. Pearson scholarship','https://www.utoronto.ca'],
+['University of Melbourne','UniMelb','Melbourne','Australia','Medical',50,4.6,1853,['MD','M.Eng','MBA'],'Melbourne Graduate Scholarships','https://www.unimelb.edu.au'],
+['Technical University of Munich','TUM','Munich','Germany','Engineering',1,4.7,1868,['BSc','MSc'],'DAAD scholarships','https://www.tum.de'],
+];
+const mk=r=>({id:encodeURIComponent(r[0]),name:r[0],short:r[1],city:r[2],state:r[3],stream:r[4],fees:r[5],rating:r[6],est:r[7],courses:r[8],scholarship:r[9],site:r[10]});
+export const INDIA=R.map(mk),ABROAD=A.map(mk);
