@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/ai.js": { "maxDuration": 30 },
+    "api/university-search.js": { "maxDuration": 15 }
+  }
+}
