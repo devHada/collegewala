@@ -1,4 +1,4 @@
-﻿# Collegewala
+﻿# CollegeWalle
 
 A college discovery prototype with campus photo pages, a study abroad directory, student guidance, a university review queue and an administrator dashboard.
 

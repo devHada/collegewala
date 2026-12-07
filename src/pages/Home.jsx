@@ -7,7 +7,7 @@ const U=['JEE Main','JEE Advanced','NEET','CAT','CLAT','CUET','GATE','BITSAT','N
 export default function Home(){const nav=useNavigate();const [q,setQ]=useState('');const [ts,setTs]=useState('Engineering');
   const top=INDIA.filter(c=>c.stream===ts).sort((a,b)=>b.rating-a.rating).slice(0,10);const pop=['IIT Delhi','IIM Ahmedabad','AIIMS Delhi','SRCC'];
   return <>
-  <section className="hx"><div className="hero-backdrop-type" aria-hidden="true">COLLEGEWALA</div><div className="hxl"><motion.span className="pill2" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.15}}>✦ No login needed to explore</motion.span>
+  <section className="hx"><div className="hero-backdrop-type" aria-hidden="true">COLLEGEWALLE</div><div className="hxl"><motion.span className="pill2" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.15}}>✦ No login needed to explore</motion.span>
     <h1>{['Find','the','college','that','fits','you.'].map((w,i)=><span className="mask" key={i}><motion.span initial={{y:'110%'}} animate={{y:0}} transition={{delay:1.35+i*.08,duration:.7,ease:[.22,1,.36,1]}}>{w}&nbsp;</motion.span></span>)}</h1>
     <p className="sub">Compare fees, courses, packages and scholarships of {INDIA.length}+ colleges. Real photos, real details, one place.</p>
     <form className="sbox" onSubmit={e=>{e.preventDefault();nav('/colleges?q='+encodeURIComponent(q))}}><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search IIT, MBA, medical, city…"/><button className="btn">Search</button></form>

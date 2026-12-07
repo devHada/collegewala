@@ -8,5 +8,5 @@ function start(args,label){const child=spawn(process.execPath,args,{cwd:process.
 process.on('SIGINT',()=>stop(0));process.on('SIGTERM',()=>stop(0));
 async function apiAlreadyRunning(port){try{const response=await fetch(`http://127.0.0.1:${port}/api/status`,{signal:AbortSignal.timeout(1200)});return response.ok}catch{return false}}
 function portAvailable(port){return new Promise(resolve=>{const probe=net.createServer();probe.once('error',()=>resolve(false));probe.listen(port,'127.0.0.1',()=>probe.close(()=>resolve(true)))});}
-async function boot(){let port=Number(process.env.API_PORT||4174);if(!await apiAlreadyRunning(port)&&!await portAvailable(port)){const first=port;while(!await portAvailable(port))port++;console.log(`API port ${first} is occupied; using ${port}.`);process.env.API_PORT=String(port)}if(!await apiAlreadyRunning(port))start(['server.mjs'],'Collegewala API');start(['node_modules/vite/bin/vite.js','--host'],'Vite')}
-boot().catch(error=>{console.error(`Collegewala could not start: ${error.message}`);stop(1)});
+async function boot(){let port=Number(process.env.API_PORT||4174);if(!await apiAlreadyRunning(port)&&!await portAvailable(port)){const first=port;while(!await portAvailable(port))port++;console.log(`API port ${first} is occupied; using ${port}.`);process.env.API_PORT=String(port)}if(!await apiAlreadyRunning(port))start(['server.mjs'],'CollegeWalle API');start(['node_modules/vite/bin/vite.js','--host'],'Vite')}
+boot().catch(error=>{console.error(`CollegeWalle could not start: ${error.message}`);stop(1)});

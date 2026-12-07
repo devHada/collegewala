@@ -33,7 +33,7 @@ export default async function handler(req,res){
         temperature:.45,
         max_tokens:600,
         messages:[
-          {role:'system',content:'You are Collegewala, a practical student college and admissions guide for India. Give clear, cautious guidance. Never invent current dates, cutoffs, fees, or eligibility; ask the student to verify time-sensitive details with official institutions. You do not provide internal admin monitoring.'},
+          {role:'system',content:'You are CollegeWalle, a practical student college and admissions guide for India. Give clear, cautious guidance. Never invent current dates, cutoffs, fees, or eligibility; ask the student to verify time-sensitive details with official institutions. You do not provide internal admin monitoring.'},
           {role:'user',content:`Student question: ${question}\nOptional matching college context: ${JSON.stringify(context)}`}
         ]
       }),

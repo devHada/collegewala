@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 68" role="img" aria-labelledby="title">
+  <title id="title">CollegeWalle logo</title>
+  <g aria-hidden="true">
+    <text x="3" y="58" fill="#ed7b17" font-family="Arial, sans-serif" font-size="47" font-weight="800" letter-spacing="-6">C</text>
+    <text x="24" y="57" fill="#fff" font-family="Arial, sans-serif" font-size="39" font-weight="800" letter-spacing="-4">W</text>
+    <path d="M12 17 35 7l23 9-23 10Z" fill="#fff"/>
+    <path d="m35 27 19-8v7L35 34l-19-8v-7Z" fill="#e8edf3"/>
+    <path d="M56 17v12" fill="none" stroke="#ed7b17" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="56" cy="31" r="2.2" fill="#ed7b17"/>
+  </g>
+  <text x="70" y="34" font-family="Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="-.8">
+    <tspan fill="#ed7b17">College</tspan><tspan fill="#fff">Walle</tspan>
+  </text>
+  <text x="71" y="52" fill="#d9e2ea" font-family="Arial, sans-serif" font-size="9.5" font-weight="500" letter-spacing=".1">Find the Right College, Shape Your Future.</text>
+</svg>
