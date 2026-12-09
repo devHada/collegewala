@@ -1,3 +1,4 @@
+import {getApprovedUniversityRequests} from './universityRequests.js';
 import {INDIA,ABROAD} from './data.js';
 const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 function enrich(u,country){
@@ -25,9 +26,7 @@ async function api(country){
 export async function fetchUnis(country='India',name=''){
   const base=country==='India'?INDIA:ABROAD.filter(x=>x.state===country).map(x=>({...x,country,isInternational:true}));
   const ex=await api(country),seen=new Set(base.map(x=>x.name.toLocaleLowerCase()));
-  let approved=[];if(country==='India')try{const r=await fetch('/api/universities/approved');if(r.ok){const j=await r.json();approved=(j.universities||[]).map(u=>({id:encodeURIComponent(u.name),name:u.name,short:u.name.split(/\s+/).filter(Boolean).map(x=>x[0]).join('').slice(0,4).toUpperCase(),city:u.city.split(',')[0].trim(),state:u.city,stream:u.stream||'Arts',fees:+u.fees||0,rating:4.2,est:2000,courses:u.courses?[u.courses]:['Undergraduate programmes'],scholarship:'Contact the university for scholarship details',site:u.site,approved:true,contact:u.email}))}}
-  catch{}
-  const all=[...base,...ex.filter(x=>!seen.has(x.name.toLocaleLowerCase())),...approved];
+  let approved=[];if(country==='India')try{approved=getApprovedUniversityRequests().map(u=>({id:encodeURIComponent(u.name),name:u.name,short:u.name.split(/\s+/).filter(Boolean).map(x=>x[0]).join('').slice(0,4).toUpperCase(),city:u.city.split(',')[0].trim(),state:u.city,stream:u.stream||'Arts',fees:+u.fees||0,rating:4.2,est:2000,courses:u.courses?[u.courses]:['Undergraduate programmes'],scholarship:'Contact the university for scholarship details',site:u.site,approved:true,contact:u.email,photos:u.photos||[],coursesList:u.courses}))}catch{}  const all=[...base,...ex.filter(x=>!seen.has(x.name.toLocaleLowerCase())),...approved];
   const q=name.trim().toLocaleLowerCase();
   return q?all.filter(x=>`${x.name} ${x.city} ${x.state}`.toLocaleLowerCase().includes(q)):all;
 }

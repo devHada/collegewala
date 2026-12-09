@@ -1,0 +1,2 @@
+import {isAdminRequest} from '../../lib/admin-session.js';
+export default function handler(req,res){res.setHeader('Cache-Control','no-store');if(req.method!=='POST'){res.setHeader('Allow','POST');return res.status(405).json({error:'Method not allowed.'})}if(!isAdminRequest(req))return res.status(401).json({error:'Administrator sign in required.'});return res.status(501).json({error:'Vercel cannot save environment variables from a running function. Add GROQ_API_KEY in Vercel Project Settings → Environment Variables, then redeploy.'})}
