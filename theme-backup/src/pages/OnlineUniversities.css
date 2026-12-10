@@ -1,0 +1,171 @@
+/* src/pages/OnlineUniversities.css */
+.online-page {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 120px 0 80px;
+}
+
+.online-hero {
+  max-width: 720px;
+  margin-bottom: 32px;
+}
+.online-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.05;
+  margin: 10px 0 14px;
+}
+.online-hero p {
+  opacity: 0.75;
+  font-size: 1.05rem;
+}
+
+.online-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+.online-tools input {
+  flex: 1 1 260px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.online-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.online-filters button {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.online-filters button:hover {
+  border-color: currentColor;
+}
+.online-filters button.active {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+.online-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.online-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid rgba(127, 127, 127, 0.22);
+  border-radius: 20px;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+.online-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+  border-color: rgba(127, 127, 127, 0.45);
+}
+
+.online-card-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.online-card-top h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.25;
+}
+.online-card-top small {
+  opacity: 0.6;
+}
+.online-crest {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  background: rgba(127, 127, 127, 0.12);
+}
+
+.online-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.online-badges span {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(34, 160, 90, 0.12);
+  color: #1d8a4e;
+  font-weight: 600;
+}
+
+.online-programmes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.online-programmes span {
+  font-size: 0.8rem;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(127, 127, 127, 0.25);
+}
+.online-programmes span.hit {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+.online-apply {
+  margin-top: auto;
+  text-align: center;
+}
+
+.online-note {
+  margin-top: 36px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(127, 127, 127, 0.08);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.online-note a {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .online-page {
+    padding-top: 96px;
+  }
+  .online-filters {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    width: 100%;
+    padding-bottom: 4px;
+  }
+  .online-filters button {
+    flex: none;
+  }
+}

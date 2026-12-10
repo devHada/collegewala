@@ -1,26 +1,285 @@
-import React from 'react';
-import {useState} from 'react';import {Link,useNavigate} from 'react-router-dom';import {motion} from 'framer-motion';import {INDIA,ABROAD} from '../data.js';import CollegeCard from '../components/CollegeCard.jsx';import Photo from '../components/Photo.jsx';import {Count} from '../components/Fx.jsx';import {NIRF,details} from '../detail.js';
-const G=[['Engineering','⚙️',['BE/B.Tech','M.Tech','Diploma']],['MBA','📈',['MBA/PGDM','BBA/BMS','Executive MBA']],['Medical','🩺',['MBBS','B.Sc Nursing','MD']],['Law','⚖️',['BA LLB','LLB','LLM']],['Design','🎨',['B.Des','B.Arch','M.Des']],['Commerce','🛒',['B.Com','M.Com','BBA']],['Arts','🎭',['BA','MA','PhD']]];
-const TOOLS=[['🏆','Ranking','College ranked on real data','/colleges?sort=rank'],['🔎','Find Colleges','Discover colleges via preferences','/colleges'],['⚖️','Compare Colleges','Rank, fees, packages side by side','/compare'],['📝','Exams','JEE, NEET, CAT, CLAT and more','/exams'],['🎯','College Predictor','Know your admission chances','/exams'],['🧭','Course Finder','Find the right course','/colleges']];
-const X=[['United States','🗽','34.2K'],['United Kingdom','🎡','22.8K'],['Canada','🍁','25.2K'],['Australia','🦘','28K'],['Germany','🏰','6K']];
-const U=['JEE Main','JEE Advanced','NEET','CAT','CLAT','CUET','GATE','BITSAT','NIFT','VITEEE'];
-export default function Home(){const nav=useNavigate();const [q,setQ]=useState('');const [ts,setTs]=useState('Engineering');
-  const top=INDIA.filter(c=>c.stream===ts).sort((a,b)=>b.rating-a.rating).slice(0,10);const pop=['IIT Delhi','IIM Ahmedabad','AIIMS Delhi','SRCC'];
-  return <>
-  <section className="hx"><div className="hero-backdrop-type" aria-hidden="true">COLLEGEWALLE</div><div className="hxl"><motion.span className="pill2" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.15}}>✦ No login needed to explore</motion.span>
-    <h1>{['Find','the','college','that','fits','you.'].map((w,i)=><span className="mask" key={i}><motion.span initial={{y:'110%'}} animate={{y:0}} transition={{delay:1.35+i*.08,duration:.7,ease:[.22,1,.36,1]}}>{w}&nbsp;</motion.span></span>)}</h1>
-    <p className="sub">Compare fees, courses, packages and scholarships of {INDIA.length}+ colleges. Real photos, real details, one place.</p>
-    <form className="sbox" onSubmit={e=>{e.preventDefault();nav('/colleges?q='+encodeURIComponent(q))}}><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search IIT, MBA, medical, city…"/><button className="btn">Search</button></form>
-    <div className="chips">{['Engineering','MBA','Medical','Law','Design'].map(s=><Link key={s} to={`/colleges?stream=${s}`} className="chip">{s}</Link>)}</div></div>
-    <div className="hxr"><div className="hero-card-label"><span>Start with a place</span><span className="hero-card-line"/></div><div className="hero-campus-cards">
-      {pop.map((n,i)=>{const c=INDIA.find(x=>x.short===n||x.name===n)||INDIA[i];return <motion.div key={n} className={'fl f'+i} initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.3+i*.09}}><Link to={`/college/${c.id}`}><Photo c={c}/><span className="hero-tile-name"><b>{c.short}</b><small>{c.city}</small></span><span className="hero-tile-arrow">↗</span></Link></motion.div>})}</div></div></section>
-  <section className="sec stats">{[[INDIA.length+ABROAD.length,'+','Colleges listed'],[7,'','Streams'],[4,'','Compare at once'],[100,'%','Free to explore']].map(([n,s,l])=><div key={l}><b><Count to={n} suffix={s}/></b><span>{l}</span></div>)}</section>
-  <section className="sec"><p className="eyebrow">01 — Study goal</p><h2 className="big2">Select your study goal</h2><div className="hs">{G.map(([n,e,p],i)=>
-    <motion.div key={n} initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.05}}><Link to={`/colleges?stream=${n}`} className="goal"><span className="emo">{e}</span><h3>{n}</h3><small>{INDIA.filter(c=>c.stream===n).length} colleges</small>{p.map(x=><i key={x}>{x}</i>)}</Link></motion.div>)}</div></section>
-  <section className="sec"><p className="eyebrow">02 — Tools</p><h2 className="big2">Explore programs</h2><div className="grid g3">{TOOLS.map(([e,t,d,l],i)=><motion.div key={t} initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.05}}><Link to={l} className="tool"><span className="emo">{e}</span><div><h3>{t}</h3><small>{d}</small></div><em>→</em></Link></motion.div>)}</div></section>
-  <section className="sec"><p className="eyebrow">03 — Featured</p><h2 className="big2">Top universities / colleges</h2><div className="hs">{[0,9,14,17,19,22,6,24].map((k,i)=><div className="hcard" key={k}><CollegeCard c={INDIA[k]} i={i} v/></div>)}</div></section>
-  <section className="sec home-gallery"><div className="gallery-heading"><div><p className="eyebrow">04 — A sense of place</p><h2 className="big2">Get to know the campus.</h2><p className="m">A first look at the places where your next chapter could happen.</p></div><Link className="gallery-more" to="/gallery">See more photos <span>↗</span></Link></div><div className="home-gallery-grid">{[INDIA[0],INDIA[9],INDIA[14]].map((c,i)=><Link to={`/college/${c.id}`} className={`home-gallery-tile tile-${i}`} key={c.id}><Photo c={c} tall/><span className="home-gallery-label"><b>{c.name}</b><small>{c.city}, {c.state}</small></span></Link>)}</div></section>
-  <section className="sec"><p className="eyebrow">04 — Leaderboard</p><h2 className="big2">Top 10 colleges</h2><div className="chips">{G.map(g=><button key={g[0]} className={ts===g[0]?'btn sm':'ghost sm'} onClick={()=>setTs(g[0])}>{g[0]}</button>)}</div>
-    <div className="sc"><table className="tt"><thead><tr><th>#</th><th>College</th><th>Ranking</th><th>Exam</th><th>Avg. package*</th><th>Fees</th></tr></thead><tbody>{top.map((c,i)=><tr key={c.id}><td>{i+1}</td><td><Link to={`/college/${c.id}`}><b>{c.name}</b></Link><br/><small className="m">{c.city}, {c.state} · ★ {c.rating}</small></td><td>{NIRF[c.name]?'NIRF 2024 '+NIRF[c.name]:'—'}</td><td>{details(c).exam.split(' / ')[0]}</td><td>{details(c).avg} LPA</td><td>₹{c.fees} Lacs</td></tr>)}</tbody></table></div></section>
-  <section className="sec"><p className="eyebrow">05 — Abroad</p><h2 className="big2">Study abroad</h2><div className="hs">{X.map(([n,e,k])=><Link key={n} to="/study-abroad" className="abr"><span className="emo">{e}</span><h3>Study in {n}</h3><div className="kv"><div><b>{ABROAD.filter(c=>c.state===n).length||'—'}</b><small>Featured</small></div><div><b>~${k}</b><small>Avg. cost/year</small></div></div><small className="m">Why study here · SOP · Visa · Cost →</small></Link>)}</div></section>
-  <section className="sec"><p className="eyebrow">06 — Exams</p><h2 className="big2">Entrance exams</h2><div className="chips">{U.map(x=><Link key={x} to="/exams" className="chip">{x}</Link>)}</div></section></>}
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import { INDIA, ABROAD } from "../data.js";
+import CollegeCard from "../components/CollegeCard.jsx";
+import Photo from "../components/Photo.jsx";
+import { Count } from "../components/Fx.jsx";
+import { details } from "../detail.js";
+
+const STREAMS = [
+  ["Engineering", "⚙️", ["BE/B.Tech", "M.Tech", "Diploma"]],
+  ["MBA", "📈", ["MBA/PGDM", "BBA/BMS", "Executive MBA"]],
+  ["Medical", "🩺", ["MBBS", "B.Sc Nursing", "MD"]],
+  ["Law", "⚖️", ["BA LLB", "LLB", "LLM"]],
+  ["Design", "🎨", ["B.Des", "B.Arch", "M.Des"]],
+  ["Commerce", "🛒", ["B.Com", "M.Com", "BBA"]],
+  ["Arts", "🎭", ["BA", "MA", "PhD"]],
+];
+const TOOLS = [
+  ["🔎", "Search colleges", "Filter by stream, city or course", "/colleges"],
+  [
+    "⚖️",
+    "Compare side by side",
+    "Fees, courses and scholarships together",
+    "/compare",
+  ],
+  ["📝", "Entrance exams", "See which exam your course may need", "/exams"],
+  ["🧭", "Counselling", "Tell us your goal and get help", "/counselling"],
+];
+const COUNTRIES = [
+  ["United States", "🗽"],
+  ["United Kingdom", "🎡"],
+  ["Canada", "🍁"],
+  ["Australia", "🦘"],
+  ["Germany", "🏰"],
+];
+const EXAMS = [
+  "JEE Main",
+  "JEE Advanced",
+  "NEET",
+  "CAT",
+  "CLAT",
+  "CUET",
+  "GATE",
+  "BITSAT",
+  "NIFT",
+  "VITEEE",
+];
+const HERO = ["IITD", "IIMA", "AIIMS", "SRCC"];
+const FEATURED = [0, 9, 14, 17, 19, 22, 6, 24];
+const rise = (i) => ({
+  initial: { opacity: 0, y: 30 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { delay: i * 0.05 },
+});
+
+export default function Home() {
+  const nav = useNavigate();
+  const [q, setQ] = useState("");
+  const [stream, setStream] = useState("Engineering");
+  const list = INDIA.filter((c) => c.stream === stream)
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .slice(0, 10);
+  return (
+    <>
+      <section className="hx">
+        <div className="hero-backdrop-type" aria-hidden="true">
+          COLLEGEWALLE
+        </div>
+        <div className="hxl">
+          <span className="pill2">Browse without logging in</span>
+          <h1>
+            {["Find", "the", "college", "that", "fits", "you."].map((w, i) => (
+              <span className="mask" key={i}>
+                <motion.span
+                  initial={{ y: "110%" }}
+                  animate={{ y: 0 }}
+                  transition={{
+                    delay: 1.9 + i * 0.07,
+                    duration: 0.7,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  {w}&nbsp;
+                </motion.span>
+              </span>
+            ))}
+          </h1>
+          <p className="sub">
+            Put fees, courses and scholarships of {INDIA.length + ABROAD.length}{" "}
+            colleges next to each other, then confirm on the official site.
+          </p>
+          <form
+            className="sbox"
+            onSubmit={(e) => {
+              e.preventDefault();
+              nav("/colleges?q=" + encodeURIComponent(q));
+            }}
+          >
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="College, course or city"
+              aria-label="Search colleges"
+            />
+            <button className="btn">Search</button>
+          </form>
+          <div className="chips">
+            {STREAMS.slice(0, 5).map(([s]) => (
+              <Link key={s} to={`/colleges?stream=${s}`} className="chip">
+                {s}
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div className="hxr">
+          <div className="hero-card-label">
+            <span>Start with a place</span>
+            <span className="hero-card-line" />
+          </div>
+          <div className="hero-campus-cards">
+            {HERO.map((n, i) => {
+              const c = INDIA.find((x) => x.short === n) || INDIA[i];
+              return (
+                <motion.div
+                  key={n}
+                  className={"fl f" + i}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 + i * 0.09 }}
+                >
+                  <Link to={`/college/${c.id}`}>
+                    <Photo c={c} />
+                    <span className="hero-tile-name">
+                      <b>{c.short}</b>
+                      <small>{c.city}</small>
+                    </span>
+                    <span className="hero-tile-arrow">↗</span>
+                  </Link>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+      <section className="sec stats">
+        {[
+          [INDIA.length + ABROAD.length, "", "Colleges listed"],
+          [STREAMS.length, "", "Streams"],
+          [4, "", "Compare at once"],
+        ].map(([n, s, l]) => (
+          <div key={l}>
+            <b>
+              <Count to={n} suffix={s} />
+            </b>
+            <span>{l}</span>
+          </div>
+        ))}
+      </section>
+      <section className="sec">
+        <h2 className="big2">What do you want to study?</h2>
+        <div className="hs">
+          {STREAMS.map(([n, e, p], i) => {
+            const count = INDIA.filter((c) => c.stream === n).length;
+            return (
+              <motion.div key={n} {...rise(i)}>
+                <Link to={`/colleges?stream=${n}`} className="goal">
+                  <span className="emo">{e}</span>
+                  <h3>{n}</h3>
+                  <small>
+                    {count} {count === 1 ? "college" : "colleges"}
+                  </small>
+                  {p.map((x) => (
+                    <i key={x}>{x}</i>
+                  ))}
+                </Link>
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
+      <section className="sec">
+        <h2 className="big2">Narrow down your choices</h2>
+        <div className="grid g3">
+          {TOOLS.map(([e, t, d, l], i) => (
+            <motion.div key={t} {...rise(i)}>
+              <Link to={l} className="tool">
+                <span className="emo">{e}</span>
+                <div>
+                  <h3>{t}</h3>
+                  <small>{d}</small>
+                </div>
+                <em>→</em>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+      <section className="sec">
+        <h2 className="big2">Colleges to look at</h2>
+        <div className="hs">
+          {FEATURED.map(
+            (k, i) =>
+              INDIA[k] && (
+                <div className="hcard" key={k}>
+                  <CollegeCard c={INDIA[k]} i={i} v />
+                </div>
+              ),
+          )}
+        </div>
+      </section>
+      <section className="sec">
+        <h2 className="big2">Browse by stream</h2>
+        <p className="m">Listed A to Z. This is not a ranking.</p>
+        <div className="chips">
+          {STREAMS.map(([s]) => (
+            <button
+              key={s}
+              className={stream === s ? "btn sm" : "ghost sm"}
+              onClick={() => setStream(s)}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+        <div className="sc">
+          <table className="tt">
+            <thead>
+              <tr>
+                <th>College</th>
+                <th>Common exam</th>
+                <th>Approx. fees</th>
+              </tr>
+            </thead>
+            <tbody>
+              {list.map((c) => (
+                <tr key={c.id}>
+                  <td>
+                    <Link to={`/college/${c.id}`}>
+                      <b>{c.name}</b>
+                    </Link>
+                    <br />
+                    <small className="m">
+                      {c.city}, {c.state}
+                    </small>
+                  </td>
+                  <td>{details(c).exam.split(" / ")[0]}</td>
+                  <td>{c.fees ? `₹${c.fees} lakh` : "Not listed"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section className="sec">
+        <h2 className="big2">Thinking of studying abroad?</h2>
+        <div className="hs">
+          {COUNTRIES.map(([n, e]) => {
+            const k = ABROAD.filter((c) => c.state === n).length;
+            return (
+              <Link key={n} to="/study-abroad" className="abr">
+                <span className="emo">{e}</span>
+                <h3>{n}</h3>
+                <small className="m">
+                  {k ? `${k} listed here` : "Read the guide"}
+                </small>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+      <section className="sec">
+        <h2 className="big2">Entrance exams</h2>
+        <div className="chips">
+          {EXAMS.map((x) => (
+            <Link key={x} to="/exams" className="chip">
+              {x}
+            </Link>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,8 +1,72 @@
-// Indicative figures derived per stream & rating (NOT official). Replace with real data before launch.
-const T={Engineering:{ex:'JEE Advanced / JEE Main',base:10,rec:['Google','Microsoft','Amazon','Goldman Sachs','Qualcomm','Adobe'],el:'10+2 with PCM'},MBA:{ex:'CAT / GMAT',base:26,rec:['McKinsey','BCG','Deloitte','Amazon','HUL','JP Morgan'],el:"Bachelor's degree, 50%+"},Medical:{ex:'NEET UG / NEET PG',base:12,rec:['AIIMS','Apollo','Fortis','Max Healthcare','Govt. hospitals'],el:'10+2 with PCB'},Law:{ex:'CLAT / AILET',base:14,rec:['AZB & Partners','Cyril Amarchand Mangaldas','Khaitan & Co','Trilegal'],el:'10+2, 45%+'},Design:{ex:'NID DAT / NIFT / UCEED',base:10,rec:['Titan','Tata Elxsi','Google','Myntra','Adobe'],el:'10+2 any stream'},Commerce:{ex:'CUET UG',base:7,rec:['Deloitte','EY','KPMG','PwC','Goldman Sachs'],el:'10+2, Commerce preferred'},Arts:{ex:'CUET UG',base:6,rec:['Deloitte','Teach For India','Media houses','NGOs & think tanks'],el:'10+2 any stream'}};
-export const NIRF={'IIT Madras':'#1 Engineering','IIT Delhi':'#2 Engineering','IIT Bombay':'#3 Engineering','IIT Kanpur':'#4 Engineering','IIT Kharagpur':'#6 Engineering','IIM Ahmedabad':'#1 Management','IIM Bangalore':'#2 Management','IIM Calcutta':'#3 Management','AIIMS Delhi':'#1 Medical','Christian Medical College':'#3 Medical','National Law School of India University':'#1 Law','National Law University Delhi':'#2 Law','Indian Institute of Science':'#2 Overall'};
-export function details(c){const t=T[c.stream]||T.Arts,k=.6+(c.rating-3.6)*.6,avg=+(t.base*k).toFixed(1),pg=/M\.|MBA|PGP|MD|LLM|MA|MSc|PhD|MS|PGDM|DPhil|MPhil|M\.Eng|MBA/;
-  return {exam:t.ex,elig:t.el,avg,high:+(avg*3.4).toFixed(1),rate:Math.min(98,Math.round(78+(c.rating-4)*22)),rec:t.rec,nirf:NIRF[c.name],
-  courses:c.courses.map((n,i)=>({n,dur:pg.test(n)?'2 Years':'4 Years',fee:+(c.fees*(i?.6:1)).toFixed(2),el:pg.test(n)?"Bachelor's degree":t.el})),
-  steps:['Register on the official website','Appear for '+t.ex,'Participate in counselling / selection round','Document verification and fee payment'],
-  faqs:[[`What is the total fee at ${c.name}?`,`The indicative total fee is about ₹${c.fees} Lacs. Check the official website for the latest fee structure.`],[`Which exam is required?`,`${t.ex}. Eligibility: ${t.el}.`],[`Are scholarships available?`,c.scholarship+'.'],[`Where is ${c.short} located?`,`${c.city}, ${c.state}.`]]}}
+// DEMO: packages, rates, recruiters and course fees are made-up sample values. Replace before launch.
+const S = {
+  Engineering: [10, ["Google", "Microsoft", "Amazon", "Adobe"]],
+  MBA: [26, ["McKinsey", "BCG", "Deloitte", "HUL"]],
+  Medical: [12, ["AIIMS", "Apollo", "Fortis", "Govt. hospitals"]],
+  Law: [14, ["AZB & Partners", "Khaitan & Co", "Trilegal"]],
+  Design: [10, ["Titan", "Tata Elxsi", "Myntra"]],
+  Commerce: [7, ["Deloitte", "EY", "KPMG", "PwC"]],
+  Arts: [6, ["Teach For India", "Media houses", "NGOs"]],
+};
+const T = {
+  Engineering: { ex: "JEE Advanced / JEE Main", el: "10+2 with PCM" },
+  MBA: { ex: "CAT / GMAT", el: "Bachelor's degree" },
+  Medical: { ex: "NEET UG / NEET PG", el: "10+2 with PCB" },
+  Law: { ex: "CLAT / AILET", el: "10+2" },
+  Design: { ex: "NID DAT / NIFT / UCEED", el: "10+2 any stream" },
+  Commerce: { ex: "CUET UG", el: "10+2" },
+  Arts: { ex: "CUET UG", el: "10+2 any stream" },
+};
+// Add entries only after checking nirfindia.org, and show the year with them.
+export const NIRF = {};
+const PG =
+  /^(M\.|M\.?Tech|MBA|PGP|PGDM|MD|MA|MSc|MS|MPhil|M\.Plan|LLM|PhD|DPhil)/;
+export function details(c) {
+  const t = T[c.stream] || T.Arts;
+  const [base, rec] = S[c.stream] || S.Arts,
+    r = c.rating || 4,
+    avg = +(base * (0.6 + (r - 3.6) * 0.6)).toFixed(1);
+  return {
+    exam: t.ex,
+    elig: t.el,
+    avg,
+    high: +(avg * 3.4).toFixed(1),
+    rate: Math.min(98, Math.round(78 + (r - 4) * 22)),
+    rec,
+    nirf: NIRF[c.name],
+    courses: (c.courses || []).map((n, i) => ({
+      n,
+      dur: PG.test(n) ? "2 Years" : "4 Years",
+      fee: c.fees ? +(c.fees * (i ? 0.6 : 1)).toFixed(2) : null,
+      el: PG.test(n) ? "Bachelor's degree or higher" : t.el,
+    })),
+    steps: [
+      "Check eligibility on the official website",
+      "Apply or register for the required entrance exam",
+      "Complete the selection or counselling round",
+      "Verify documents and pay the fee",
+    ],
+    faqs: [
+      [
+        `What is the fee at ${c.name}?`,
+        c.fees
+          ? `Our listed figure is about ₹${c.fees} lakh. Please confirm it on the official website.`
+          : "Please check the official website.",
+      ],
+      [
+        "Which exam is usually needed?",
+        `Commonly ${t.ex}. It can differ by course, so check the admission notice.`,
+      ],
+      [
+        "Are scholarships available?",
+        c.scholarship
+          ? `${c.scholarship}. Confirm the current rules with the institution.`
+          : "Check with the institution.",
+      ],
+      [
+        `Where is ${c.short || c.name} located?`,
+        [c.city, c.state].filter(Boolean).join(", ") + ".",
+      ],
+    ],
+  };
+}
