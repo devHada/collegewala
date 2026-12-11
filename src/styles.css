@@ -4752,9 +4752,372 @@ details[open] > p {
 }
 
 /* cw-theme */
-:root{--p:#13284f;--pd:#0c1a36;--accent:#f07f1a;--bg:#fbfaf7}
-.btn,.auth-submit,.nav-account .nav-login,.aip-btn,.nav-mobile-search form button{background:#f07f1a;color:#fff}
-.btn:hover,.auth-submit:hover,.nav-account .nav-login:hover,.aip-btn:hover{background:#d96c0b;color:#fff}
-.eyebrow,.main-nav a.active,.main-nav a:hover{color:#d96c0b}
-.prog,.pre .pre-track i{background:#f07f1a}.cur{border-color:#f07f1a}
-:focus-visible{outline-color:#f07f1a!important}
+:root {
+  --p: #13284f;
+  --pd: #0c1a36;
+  --accent: #f07f1a;
+  --bg: #fbfaf7;
+}
+.btn,
+.auth-submit,
+.nav-account .nav-login,
+.aip-btn,
+.nav-mobile-search form button {
+  background: #f07f1a;
+  color: #fff;
+}
+.btn:hover,
+.auth-submit:hover,
+.nav-account .nav-login:hover,
+.aip-btn:hover {
+  background: #d96c0b;
+  color: #fff;
+}
+.eyebrow,
+.main-nav a.active,
+.main-nav a:hover {
+  color: #d96c0b;
+}
+.prog,
+.pre .pre-track i {
+  background: #f07f1a;
+}
+.cur {
+  border-color: #f07f1a;
+}
+:focus-visible {
+  outline-color: #f07f1a !important;
+}
+
+.hs {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 8px 14px; /* hover lift / shadow ke liye jagah */
+}
+.sc {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.aswiper {
+  padding: 8px 2px 14px;
+  overflow: hidden;
+}
+
+.aswiper .aslide {
+  width: 250px;
+  height: auto;
+}
+.aswiper .aslide > * {
+  width: 100%;
+  height: 100%;
+}
+.aswiper .aslide .hcard {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* compact online university card */
+.ucard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(10, 30, 70, 0.12);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.ucard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(10, 30, 70, 0.14);
+}
+.ucard .emo {
+  font-size: 24px;
+  line-height: 1;
+}
+.ucard h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.25;
+}
+.ucard small {
+  opacity: 0.7;
+}
+.ucard em {
+  font-style: normal;
+  color: #f47b20;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.aswrap {
+  position: relative !important;
+  padding-top: 52px; /* arrows ke liye jagah, cards ke upar */
+}
+.aswrap .anav {
+  position: absolute !important;
+  top: 0 !important;
+  transform: none !important;
+  z-index: 20 !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: 0 !important;
+  background: #0b2a5b !important;
+  color: #fff !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 1 !important;
+  box-shadow: 0 4px 12px rgba(10, 30, 70, 0.25);
+  transition: background 0.2s;
+}
+.aswrap .anav:hover {
+  background: #f47b20 !important;
+}
+.aswrap .anav.next {
+  right: 2px !important;
+  left: auto !important;
+}
+.aswrap .anav.prev {
+  right: 48px !important;
+  left: auto !important;
+}
+@media (max-width: 640px) {
+  .aswrap .anav {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 20px !important;
+  }
+}
+
+/* arrows apne wrapper ke andar hi rahenge, navbar ke upar nahi aayenge */
+.aswrap {
+  isolation: isolate;
+}
+.aswrap .anav {
+  z-index: 2 !important;
+}
+.aswiper .aslide:has(.cs) {
+  width: 250px;
+}
+
+/* navbar aur uska search dropdown hamesha sabse upar */
+.hd {
+  z-index: 1000 !important;
+}
+.nav-results,
+.search-dismiss {
+  z-index: 1001;
+}
+.ai-answer {
+  line-height: 1.65;
+  font-size: 15px;
+}
+.ai-answer h3,
+.ai-answer h4 {
+  margin: 18px 0 6px;
+  color: #0b2a5b;
+  font-size: 17px;
+  padding-left: 10px;
+  border-left: 4px solid #f47b20;
+}
+.ai-answer p {
+  margin: 8px 0;
+}
+.ai-answer ul,
+.ai-answer ol {
+  margin: 8px 0;
+  padding-left: 22px;
+}
+.ai-answer li {
+  margin: 5px 0;
+}
+.ai-answer ul li::marker {
+  color: #f47b20;
+}
+.ai-answer strong {
+  color: #0b2a5b;
+}
+/* Ask AI chat scrollbar */
+.ask-log {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: rgba(244, 123, 32, 0.55) transparent;
+}
+.ask-log::-webkit-scrollbar {
+  width: 8px;
+}
+.ask-log::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 8px 0;
+}
+.ask-log::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background 0.2s;
+}
+.ask-log:hover::-webkit-scrollbar-thumb {
+  background: rgba(244, 123, 32, 0.6);
+  background-clip: padding-box;
+}
+.ask-log::-webkit-scrollbar-thumb:hover {
+  background: #f47b20;
+  background-clip: padding-box;
+}
+
+/* textarea ka scrollbar bhi match kare */
+.ask-form textarea {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 42, 91, 0.35) transparent;
+}
+.ask-form textarea::-webkit-scrollbar {
+  width: 6px;
+}
+.ask-form textarea::-webkit-scrollbar-thumb {
+  background: rgba(11, 42, 91, 0.3);
+  border-radius: 99px;
+}
+.aswiper .aslide:has(.cs) {
+  width: 220px;
+}
+.cs {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 8px;
+  gap: 6px;
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid rgba(10, 30, 70, 0.06);
+  box-shadow: 0 6px 16px rgba(10, 30, 70, 0.08);
+  color: #0b2a5b;
+  overflow: hidden;
+}
+.cs-photo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  display: block;
+}
+.cs-photo > :first-child {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+.cs-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cs-info {
+  padding: 0 4px;
+}
+.cs-info h3 {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cs-info h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.cs-city {
+  display: block;
+  font-size: 11px;
+  color: #6b7686;
+}
+.cs-row {
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #f47b20;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cs-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 2px;
+}
+.cs-cmp {
+  font-size: 11px;
+  color: #6b7686;
+  cursor: pointer;
+}
+.cs-go {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #eef2f7;
+  color: #0b2a5b;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.cs-go:hover {
+  background: #f47b20;
+  color: #fff;
+}
+.cs-logo {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(10, 30, 70, 0.2);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  z-index: 2;
+}
+.cs-logo > * {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.cs-logo img,
+.cs-logo svg {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  padding: 4px;
+}
+.cs-info h3 {
+  font-size: 14px;
+}
+.cs-city {
+  font-size: 12px;
+}
+.cs-row {
+  font-size: 12px;
+}

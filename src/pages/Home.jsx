@@ -4,8 +4,10 @@ import { motion } from "framer-motion";
 import { INDIA, ABROAD } from "../data.js";
 import CollegeCard from "../components/CollegeCard.jsx";
 import Photo from "../components/Photo.jsx";
+import AutoSwiper from "../components/AutoSwiper.jsx";
 import { Count } from "../components/Fx.jsx";
 import { details } from "../detail.js";
+import { ONLINE_UNIS } from "../onlineUniversities.js";
 
 const STREAMS = [
   ["Engineering", "⚙️", ["BE/B.Tech", "M.Tech", "Diploma"]],
@@ -62,6 +64,7 @@ export default function Home() {
   const list = INDIA.filter((c) => c.stream === stream)
     .sort((a, b) => a.name.localeCompare(b.name))
     .slice(0, 10);
+  const online = ONLINE_UNIS || [];
   return (
     <>
       <section className="hx">
@@ -160,25 +163,23 @@ export default function Home() {
       </section>
       <section className="sec">
         <h2 className="big2">What do you want to study?</h2>
-        <div className="hs">
-          {STREAMS.map(([n, e, p], i) => {
+        <AutoSwiper>
+          {STREAMS.map(([n, e, p]) => {
             const count = INDIA.filter((c) => c.stream === n).length;
             return (
-              <motion.div key={n} {...rise(i)}>
-                <Link to={`/colleges?stream=${n}`} className="goal">
-                  <span className="emo">{e}</span>
-                  <h3>{n}</h3>
-                  <small>
-                    {count} {count === 1 ? "college" : "colleges"}
-                  </small>
-                  {p.map((x) => (
-                    <i key={x}>{x}</i>
-                  ))}
-                </Link>
-              </motion.div>
+              <Link key={n} to={`/colleges?stream=${n}`} className="goal">
+                <span className="emo">{e}</span>
+                <h3>{n}</h3>
+                <small>
+                  {count} {count === 1 ? "college" : "colleges"}
+                </small>
+                {p.map((x) => (
+                  <i key={x}>{x}</i>
+                ))}
+              </Link>
             );
           })}
-        </div>
+        </AutoSwiper>
       </section>
       <section className="sec">
         <h2 className="big2">Narrow down your choices</h2>
@@ -199,16 +200,37 @@ export default function Home() {
       </section>
       <section className="sec">
         <h2 className="big2">Colleges to look at</h2>
-        <div className="hs">
-          {FEATURED.map(
-            (k, i) =>
-              INDIA[k] && (
-                <div className="hcard" key={k}>
-                  <CollegeCard c={INDIA[k]} i={i} v />
-                </div>
-              ),
-          )}
-        </div>
+        <AutoSwiper speed={12000}>
+          {FEATURED.filter((k) => INDIA[k]).map((k, i) => (
+            <CollegeCard key={k} c={INDIA[k]} i={i} v />
+          ))}
+        </AutoSwiper>
+      </section>
+      <section className="sec">
+        <h2 className="big2">Online universities</h2>
+        <p className="m">
+          UGC-DEB entitled universities offering online degrees. Verify details
+          on the official site.
+        </p>
+        <AutoSwiper speed={10000}>
+          {online.map((u) => (
+            <Link key={u.name} to="/online-universities" className="ucard">
+              <span className="emo">🎓</span>
+              <h3>{u.name}</h3>
+              <small>
+                {[u.type, u.naac && `NAAC ${u.naac}`]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </small>
+              <em>View →</em>
+            </Link>
+          ))}
+        </AutoSwiper>
+        <p style={{ marginTop: 10 }}>
+          <Link to="/online-universities" className="btn">
+            View all online universities
+          </Link>
+        </p>
       </section>
       <section className="sec">
         <h2 className="big2">Browse by stream</h2>
@@ -255,7 +277,7 @@ export default function Home() {
       </section>
       <section className="sec">
         <h2 className="big2">Thinking of studying abroad?</h2>
-        <div className="hs">
+        <AutoSwiper speed={11000}>
           {COUNTRIES.map(([n, e]) => {
             const k = ABROAD.filter((c) => c.state === n).length;
             return (
@@ -268,7 +290,7 @@ export default function Home() {
               </Link>
             );
           })}
-        </div>
+        </AutoSwiper>
       </section>
       <section className="sec">
         <h2 className="big2">Entrance exams</h2>
