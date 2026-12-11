@@ -1,15 +1,17 @@
 import React, { useEffect, useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useStore } from "../store.jsx";
 import { INDIA } from "../data.js";
 import { openApply } from "./ApplyModal.jsx";
 
 const LINKS = [
+  ["/", "Home", { end: true }],
   ["/colleges", "Colleges"],
   ["/exams", "Exams"],
-  ["/study-abroad", "Study abroad"],
+  ["/study-abroad", "Study abroad", { soon: true }],
   ["/online-universities", "Online universities"],
   ["/university", "Universities"],
+  ["/about", "About"],
 ];
 
 export default function Header() {
@@ -17,16 +19,37 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const nav = useNavigate();
+  const { pathname } = useLocation();
   const { user, setUser, compare } = useStore();
 
+  // body scroll lock
   useEffect(() => {
     document.body.classList.toggle("menu-open", open);
     return () => document.body.classList.remove("menu-open");
   }, [open]);
 
+  // route badle to menu + search band
+  useEffect(() => {
+    setOpen(false);
+    setSearchOpen(false);
+  }, [pathname]);
+
+  // Esc se sab band
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const close = () => setOpen(false);
   const go = (e) => {
     e.preventDefault();
+    if (!q.trim()) return;
     nav("/colleges?q=" + encodeURIComponent(q));
     setSearchOpen(false);
     close();
@@ -75,10 +98,7 @@ export default function Header() {
       <Link
         className="nav-results-all"
         to={`/colleges?q=${encodeURIComponent(q)}`}
-        onClick={() => {
-          setSearchOpen(false);
-          close();
-        }}
+        onClick={pickResult}
       >
         See all results for “{q}” <span>→</span>
       </Link>
@@ -104,7 +124,6 @@ export default function Header() {
               value={q}
               onFocus={() => setSearchOpen(true)}
               onChange={type}
-              onKeyDown={(e) => e.key === "Escape" && setSearchOpen(false)}
               placeholder="Search colleges, cities, courses"
               aria-label="Search colleges"
             />
@@ -126,19 +145,49 @@ export default function Header() {
           className={`nav-toggle ${open ? "is-open" : ""}`}
           aria-label={open ? "Close navigation" : "Open navigation"}
           aria-expanded={open}
+          aria-controls="nav-panel"
           onClick={() => setOpen(!open)}
         >
           <span />
           <span />
+          <span />
         </button>
 
-        <div className={`nav-panel ${open ? "open" : ""}`}>
+        <div id="nav-panel" className={`nav-panel ${open ? "open" : ""}`}>
+          {/* mobile search — drawer me sabse upar */}
+          <div className="nav-mobile-search">
+            <form onSubmit={go}>
+              <input
+                value={q}
+                onFocus={() => setSearchOpen(true)}
+                onChange={type}
+                placeholder="Search colleges and courses"
+                aria-label="Search colleges"
+              />
+              <button aria-label="Search">⌕</button>
+            </form>
+            {searchOpen &&
+              term.length > 1 &&
+              results(matches.slice(0, 4), "mobile-results")}
+          </div>
+
           <nav className="main-nav" aria-label="Main navigation">
-            {LINKS.map(([to, label]) => (
-              <NavLink key={to} to={to} onClick={close}>
-                {label}
-              </NavLink>
-            ))}
+            {LINKS.map(([to, label, opt = {}]) =>
+              opt.soon ? (
+                <span
+                  key={to}
+                  className="nav-soon"
+                  aria-disabled="true"
+                  title="Coming soon"
+                >
+                  {label} <em>Soon</em>
+                </span>
+              ) : (
+                <NavLink key={to} to={to} end={opt.end} onClick={close}>
+                  {label}
+                </NavLink>
+              ),
+            )}
           </nav>
 
           <div className="nav-account">
@@ -171,23 +220,16 @@ export default function Header() {
               </button>
             )}
           </div>
-
-          <div className="nav-mobile-search">
-            <form onSubmit={go}>
-              <input
-                value={q}
-                onFocus={() => setSearchOpen(true)}
-                onChange={type}
-                placeholder="Search colleges and courses"
-              />
-              <button aria-label="Search">↗</button>
-            </form>
-            {searchOpen &&
-              term.length > 1 &&
-              results(matches.slice(0, 4), "mobile-results")}
-          </div>
         </div>
       </div>
+
+      {open && (
+        <button
+          className="nav-backdrop"
+          aria-label="Close menu"
+          onClick={close}
+        />
+      )}
     </header>
   );
 }

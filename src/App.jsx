@@ -23,6 +23,11 @@ import AskAI from "./pages/AskAI.jsx";
 import Login from "./pages/Login.jsx";
 import Admin from "./pages/Admin.jsx";
 import UniversityPortal from "./pages/UniversityPortal.jsx";
+import About from "./pages/About.jsx";
+import Terms from "./pages/Terms.jsx";
+import Privacy from "./pages/Privacy.jsx";
+import Cookies from "./pages/Cookies.jsx";
+import ComingSoon from "./pages/ComingSoon.jsx";
 
 export default function App() {
   const l = useLocation();
@@ -50,12 +55,19 @@ export default function App() {
           <Route path="/college/:id" element={<Detail />} />
           <Route path="/compare" element={<Compare />} />
           <Route path="/exams" element={<Exams />} />
-          <Route path="/study-abroad" element={<Abroad />} />
+          <Route
+            path="/study-abroad"
+            element={<ComingSoon title="Study abroad" />}
+          />
           <Route path="/counselling" element={<Counselling />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/online-universities" element={<OnlineUniversities />} />
           <Route path="/ask-ai" element={<AskAI />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/cookies" element={<Cookies />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/university" element={<UniversityPortal />} />
         </Routes>
