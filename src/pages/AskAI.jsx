@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { INDIA } from "../data.js";
 import { readJson } from "../lib/readJson.js";
@@ -162,6 +162,7 @@ const IconRetry = () =>
     </>,
   );
 const IconDown2 = () => ico(<path d="M12 5v14M6 13l6 6 6-6" />, 18);
+const IconX = () => ico(<path d="M6 6l12 12M18 6L6 18" />, 18);
 
 // akshar-akshar reveal
 function Typer({ text, run, onDone, onTick }) {
@@ -194,14 +195,17 @@ function Typer({ text, run, onDone, onTick }) {
   );
 }
 
-const css = `.ask{height:calc(100dvh - 76px);background:radial-gradient(circle at 12% 0,#2a4a86 0,transparent 45%),radial-gradient(circle at 92% 100%,#7a4318 0,transparent 40%),#0c1a36;color:#fff;display:flex;justify-content:center;padding:0 14px}
+const css = `.ask{height:calc(100dvh - var(--hd-h));background:radial-gradient(circle at 12% 0,#2a4a86 0,transparent 45%),radial-gradient(circle at 92% 100%,#7a4318 0,transparent 40%),#0c1a36;color:#fff;display:flex;justify-content:center;padding:0 14px}
 .ask-box{width:min(820px,100%);display:flex;flex-direction:column;height:100%;position:relative}
 .ask-top{display:flex;align-items:center;gap:12px;padding:14px 0 12px;border-bottom:1px solid #ffffff14}
+.ask-top>div{flex:1;min-width:0}
 .ask-logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#f47b20,#ffb066);display:grid;place-items:center;flex:none;box-shadow:0 8px 22px #f47b2055}
 .ask-top h1{margin:0;font-size:clamp(17px,3.5vw,22px);color:#fff;line-height:1.1}.ask-top h1 span{color:#f9a14a}
 .ask-top small{display:flex;align-items:center;gap:6px;color:#ffffffb0;margin-top:3px;font-size:12px}
 .ask-top small i{width:7px;height:7px;border-radius:50%;background:#35d07f}
-.ask-new{margin-left:auto;border:1px solid #ffffff30;background:#ffffff12;color:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}.ask-new:hover{border-color:#f47b20}
+.ask-new{flex:none;border:1px solid #ffffff30;background:#ffffff12;color:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.ask-new:hover{border-color:#f47b20}
+.ask-close{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid #ffffff30;background:#ffffff12;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.ask-close:hover{border-color:#f47b20;background:#ffffff1f;transform:rotate(90deg)}
 .ask-log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:22px;padding:20px 2px;overscroll-behavior:contain;scroll-behavior:auto}
 .ask-hero{margin:auto 0;text-align:center}
 .ask-hero .big{width:60px;height:60px;border-radius:20px;margin:0 auto 14px;background:linear-gradient(135deg,#f47b20,#ffb066);display:grid;place-items:center;box-shadow:0 12px 30px #f47b2055}
@@ -240,7 +244,7 @@ const css = `.ask{height:calc(100dvh - 76px);background:radial-gradient(circle a
 .ask-send:hover:not(:disabled){background:#13284f;transform:scale(1.06)}.ask-send:disabled{opacity:.45;cursor:not-allowed}
 .ask-send.stop{background:#13284f}
 .ask-note{display:block;color:#ffffff88;text-align:center;font-size:11.5px;padding:8px 0 6px}
-@media(max-width:640px){.ask{padding:0 10px}.u{max-width:90%}.tools button span{display:none}}`;
+@media(max-width:640px){.ask{padding:0 10px}.u{max-width:90%}.tools button span{display:none}.ask-new{padding:7px 11px;font-size:12px}.ask-close{width:34px;height:34px}}`;
 
 export default function AskAI() {
   const [q, setQ] = useState("");
@@ -253,6 +257,14 @@ export default function AskAI() {
   const area = useRef(null);
   const stick = useRef(true);
   const abortRef = useRef(null);
+  const navigate = useNavigate();
+
+  // back jao, aur agar seedha link se aaye ho to Home
+  const goBack = () => {
+    abortRef.current?.abort();
+    if (window.history.state?.idx > 0) navigate(-1);
+    else navigate("/");
+  };
 
   const toBottom = useCallback((smooth = false) => {
     const el = log.current;
@@ -413,6 +425,15 @@ export default function AskAI() {
               + New chat
             </button>
           )}
+          <button
+            type="button"
+            className="ask-close"
+            onClick={goBack}
+            aria-label="Close and go back"
+            title="Close"
+          >
+            <IconX />
+          </button>
         </div>
 
         <div
