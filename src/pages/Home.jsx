@@ -8,6 +8,7 @@ import AutoSwiper from "../components/AutoSwiper.jsx";
 import { Count } from "../components/Fx.jsx";
 import { details } from "../detail.js";
 import { ONLINE_UNIS } from "../onlineUniversities.js";
+import { DISTANCE } from "../distanceColleges.js";
 
 const STREAMS = [
   ["Engineering", "⚙️", ["BE/B.Tech", "M.Tech", "Diploma"]],
@@ -28,13 +29,6 @@ const TOOLS = [
   ],
   ["📝", "Entrance exams", "See which exam your course may need", "/exams"],
   ["🧭", "Counselling", "Tell us your goal and get help", "/counselling"],
-];
-const COUNTRIES = [
-  ["United States", "🗽"],
-  ["United Kingdom", "🎡"],
-  ["Canada", "🍁"],
-  ["Australia", "🦘"],
-  ["Germany", "🏰"],
 ];
 const EXAMS = [
   "JEE Main",
@@ -65,14 +59,16 @@ export default function Home() {
     .sort((a, b) => a.name.localeCompare(b.name))
     .slice(0, 10);
   const online = ONLINE_UNIS || [];
+
   return (
     <>
+      {/* HERO */}
       <section className="hx">
         <div className="hero-backdrop-type" aria-hidden="true">
           COLLEGEWALLE
         </div>
         <div className="hxl">
-          <span className="pill2">Browse without logging in</span>
+          <span className="pill2">Your college search, made simple</span>
           <h1>
             {["Find", "the", "college", "that", "fits", "you."].map((w, i) => (
               <span className="mask" key={i}>
@@ -147,6 +143,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* STATS */}
       <section className="sec stats">
         {[
           [INDIA.length + ABROAD.length, "", "Colleges listed"],
@@ -161,43 +159,39 @@ export default function Home() {
           </div>
         ))}
       </section>
-      <section className="sec">
-        <h2 className="big2">What do you want to study?</h2>
-        <AutoSwiper>
-          {STREAMS.map(([n, e, p]) => {
-            const count = INDIA.filter((c) => c.stream === n).length;
-            return (
-              <Link key={n} to={`/colleges?stream=${n}`} className="goal">
-                <span className="emo">{e}</span>
-                <h3>{n}</h3>
-                <small>
-                  {count} {count === 1 ? "college" : "colleges"}
-                </small>
-                {p.map((x) => (
-                  <i key={x}>{x}</i>
-                ))}
-              </Link>
-            );
-          })}
-        </AutoSwiper>
-      </section>
-      <section className="sec">
-        <h2 className="big2">Narrow down your choices</h2>
-        <div className="grid g3">
+
+      {/* TOOLS */}
+      {/* TOOLS */}
+      <section className="sec tools-sec">
+        <div className="sec-head">
+          <div>
+            <p className="eyebrow">Your toolkit</p>
+            <h2 className="big2">Narrow down your choices</h2>
+          </div>
+        </div>
+        <div className="bento">
           {TOOLS.map(([e, t, d, l], i) => (
-            <motion.div key={t} {...rise(i)}>
-              <Link to={l} className="tool">
-                <span className="emo">{e}</span>
-                <div>
+            <motion.div key={t} className={`bento-item b${i}`} {...rise(i)}>
+              <Link to={l} className="bento-card">
+                <span className="bento-head">
+                  <span className="bento-ico">{e}</span>
+                  <span className="bento-no">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </span>
+                <span className="bento-body">
                   <h3>{t}</h3>
                   <small>{d}</small>
-                </div>
-                <em>→</em>
+                </span>
+                <span className="bento-go" aria-hidden="true">
+                  ↗
+                </span>
               </Link>
             </motion.div>
           ))}
         </div>
       </section>
+      {/* FEATURED */}
       <section className="sec">
         <h2 className="big2">Colleges to look at</h2>
         <AutoSwiper speed={12000}>
@@ -206,6 +200,8 @@ export default function Home() {
           ))}
         </AutoSwiper>
       </section>
+
+      {/* ONLINE */}
       <section className="sec">
         <h2 className="big2">Online universities</h2>
         <p className="m">
@@ -232,66 +228,138 @@ export default function Home() {
           </Link>
         </p>
       </section>
-      <section className="sec">
-        <h2 className="big2">Browse by stream</h2>
-        <p className="m">Listed A to Z. This is not a ranking.</p>
-        <div className="chips">
-          {STREAMS.map(([s]) => (
+
+      {/* TOP 10 */}
+      <section className="sec top10">
+        <div className="sec-head">
+          <div>
+            <p className="eyebrow">Top 10 picks</p>
+            <h2 className="big2">Browse by stream</h2>
+            <p className="m">Listed A to Z. This is not a ranking.</p>
+          </div>
+          <Link to={`/colleges?stream=${stream}`} className="text-link">
+            See all {stream} →
+          </Link>
+        </div>
+
+        <div className="stream-tabs" role="tablist">
+          {STREAMS.map(([s, e]) => (
             <button
               key={s}
-              className={stream === s ? "btn sm" : "ghost sm"}
+              role="tab"
+              aria-selected={stream === s}
+              className={stream === s ? "on" : ""}
               onClick={() => setStream(s)}
             >
-              {s}
+              <span>{e}</span> {s}
             </button>
           ))}
         </div>
-        <div className="sc">
-          <table className="tt">
-            <thead>
-              <tr>
-                <th>College</th>
-                <th>Common exam</th>
-                <th>Approx. fees</th>
-              </tr>
-            </thead>
-            <tbody>
-              {list.map((c) => (
-                <tr key={c.id}>
-                  <td>
-                    <Link to={`/college/${c.id}`}>
-                      <b>{c.name}</b>
-                    </Link>
-                    <br />
-                    <small className="m">
-                      {c.city}, {c.state}
-                    </small>
-                  </td>
-                  <td>{details(c).exam.split(" / ")[0]}</td>
-                  <td>{c.fees ? `₹${c.fees} lakh` : "Not listed"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <section className="sec">
-        <h2 className="big2">Thinking of studying abroad?</h2>
-        <AutoSwiper speed={11000}>
-          {COUNTRIES.map(([n, e]) => {
-            const k = ABROAD.filter((c) => c.state === n).length;
-            return (
-              <Link key={n} to="/study-abroad" className="abr">
-                <span className="emo">{e}</span>
-                <h3>{n}</h3>
-                <small className="m">
-                  {k ? `${k} listed here` : "Read the guide"}
-                </small>
+
+        <ol className="top-list" key={stream}>
+          {list.map((c, i) => (
+            <motion.li
+              key={c.id}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.03 }}
+            >
+              <Link to={`/college/${c.id}`} className="top-row">
+                <span className="top-no">{String(i + 1).padStart(2, "0")}</span>
+                <span className="top-name">
+                  <b>{c.name}</b>
+                  <small>
+                    {c.city}, {c.state}
+                  </small>
+                </span>
+                <span className="top-exam">
+                  <small>Exam</small>
+                  {details(c).exam.split(" / ")[0]}
+                </span>
+                <span className="top-fee">
+                  <small>Approx. fees</small>
+                  {c.fees ? `₹${c.fees}L` : "—"}
+                </span>
+                <span className="top-go" aria-hidden="true">
+                  →
+                </span>
               </Link>
+            </motion.li>
+          ))}
+          {!list.length && (
+            <p className="m">No colleges listed in this stream yet.</p>
+          )}
+        </ol>
+      </section>
+
+      {/* EXPLORE PROGRAMMES */}
+      <section className="sec explore">
+        <div className="sec-head">
+          <div>
+            <p className="eyebrow">Explore programmes</p>
+            <h2 className="big2">What do you want to study?</h2>
+          </div>
+        </div>
+        <div className="prog-grid">
+          {STREAMS.map(([n, e, p], i) => {
+            const count = INDIA.filter((c) => c.stream === n).length;
+            return (
+              <motion.div key={n} {...rise(i)}>
+                <Link to={`/colleges?stream=${n}`} className="prog-card">
+                  <span className="prog-top">
+                    <span className="prog-emo">{e}</span>
+                    <span className="prog-count">
+                      {count} {count === 1 ? "college" : "colleges"}
+                    </span>
+                  </span>
+                  <h3>{n}</h3>
+                  <span className="prog-tags">
+                    {p.map((x) => (
+                      <i key={x}>{x}</i>
+                    ))}
+                  </span>
+                  <em>Explore →</em>
+                </Link>
+              </motion.div>
             );
           })}
+        </div>
+      </section>
+
+      {/* DISTANCE */}
+      <section className="sec">
+        <h2 className="big2">Distance learning colleges</h2>
+        <p className="m">
+          Study from home with open and distance learning (ODL) programs. Check
+          UGC-DEB approval on the official site before applying.
+        </p>
+        <AutoSwiper speed={11000}>
+          {DISTANCE.map((u) => (
+            <a
+              key={u.short}
+              href={u.site}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ucard dcard"
+            >
+              <span className="dcard-top">
+                <span className="dcard-logo">{u.short.slice(0, 2)}</span>
+                <small>{u.type}</small>
+              </span>
+              <h3>{u.name}</h3>
+              <small>📍 {u.city}</small>
+              <span className="dcard-tags">
+                {u.courses.slice(0, 3).map((c) => (
+                  <i key={c}>{c}</i>
+                ))}
+              </span>
+              <em>Official site ↗</em>
+            </a>
+          ))}
         </AutoSwiper>
       </section>
+
+      {/* EXAMS */}
       <section className="sec">
         <h2 className="big2">Entrance exams</h2>
         <div className="chips">
