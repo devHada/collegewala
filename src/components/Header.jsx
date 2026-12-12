@@ -269,7 +269,11 @@ export default function Header() {
                 Admin panel
               </NavLink>
             ) : (
-              <NavLink className="nav-login" to="/login" onClick={close}>
+              <NavLink
+                className="nav-login"
+                to={user ? "/profile" : "/login"}
+                onClick={close}
+              >
                 {user ? "My account" : "Log in"}
               </NavLink>
             )}

@@ -4,7 +4,9 @@ import { motion } from "framer-motion";
 
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
-import Gate from "./components/Gate.jsx";
+import LoginGate from "./components/LoginGate.jsx";
+import StreamForm from "./components/StreamForm.jsx";
+import Profile from "./pages/Profile.jsx";
 import CompareBar from "./components/CompareBar.jsx";
 import ApplyModal from "./components/ApplyModal.jsx";
 import AiPopup from "./components/AiPopup.jsx";
@@ -41,7 +43,8 @@ export default function App() {
       <Preloader />
       <Cursor />
       <Progress />
-      <Gate />
+      <LoginGate />
+      <StreamForm />
       <Header />
       <motion.div
         key={l.pathname}
@@ -63,6 +66,7 @@ export default function App() {
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/online-universities" element={<OnlineUniversities />} />
           <Route path="/ask-ai" element={<AskAI />} />
+          <Route path="/profile" element={<Profile />} />
           <Route path="/login" element={<Login />} />
           <Route path="/about" element={<About />} />
           <Route path="/terms" element={<Terms />} />

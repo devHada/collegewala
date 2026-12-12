@@ -247,7 +247,9 @@ const css = `.ask{height:calc(100dvh - var(--hd-h));background:radial-gradient(c
 @media(max-width:640px){.ask{padding:0 10px}.u{max-width:90%}.tools button span{display:none}.ask-new{padding:7px 11px;font-size:12px}.ask-close{width:34px;height:34px}}`;
 
 export default function AskAI() {
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(
+    () => new URLSearchParams(window.location.search).get("q") || "",
+  );
   const [history, setHistory] = useState([]);
   const [pending, setPending] = useState("");
   const [phase, setPhase] = useState("idle"); // idle | loading | typing

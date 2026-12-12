@@ -1,0 +1,11 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) important;
+
+@theme {
+  --color-navy: #0b2a5b;
+  --color-navy-d: #071c40;
+  --color-orange: #f47b20;
+  --color-orange-d: #d96a14;
+  --color-tint: #e8eefa;
+  --color-tint-o: #fff1e6;
+}

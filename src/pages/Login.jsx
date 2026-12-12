@@ -3,10 +3,11 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useStore } from "../store.jsx";
 import { signOutUniversity } from "../universityRequests.js";
+import { signUp, logIn, signInWithGoogle, resetPassword } from "../lib/auth.js";
 import { readJson } from "../lib/readJson.js";
 
 export default function Login() {
-  const { setUser } = useStore();
+  const { setUser, setOnboarding } = useStore();
   const navigate = useNavigate();
 
   const [role, setRole] = useState("student");
@@ -31,7 +32,7 @@ export default function Login() {
       return;
     }
     if (isStudent && password.length < 6) {
-      setMsg("Use at least 6 characters for this demo account.");
+      setMsg("Use at least 6 characters.");
       return;
     }
 
@@ -57,18 +58,36 @@ export default function Login() {
       return;
     }
 
-    // Student: local demo only
-    await fetch("/api/admin/logout", { method: "POST" }).catch(() => {});
-    signOutUniversity();
-    const cleanEmail = email.trim();
-    const displayName = name.trim() || cleanEmail.split("@")[0];
-    setUser({
-      role: "student",
-      name: displayName,
-      email: cleanEmail,
-      stream: "Engineering",
-    });
-    navigate("/");
+    await student(() =>
+      isSignup ? signUp({ name, email, password }) : logIn({ email, password }),
+    );
+  }
+
+  async function student(fn) {
+    setMsg("");
+    setBusy(true);
+    try {
+      const u = await fn();
+      await fetch("/api/admin/logout", { method: "POST" }).catch(() => {});
+      signOutUniversity();
+      setUser(u);
+      setOnboarding("pending");
+      navigate("/");
+    } catch (x) {
+      setMsg(x.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function forgot() {
+    if (!email) return setMsg("Enter your email first.");
+    try {
+      await resetPassword(email);
+      setMsg("If this email has an account, a reset link is on its way.");
+    } catch (x) {
+      setMsg(x.message);
+    }
   }
 
   function chooseRole(next) {
@@ -247,10 +266,30 @@ export default function Login() {
             </button>
           </form>
 
+          {isStudent && (
+            <p className="auth-admin-link">
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => student(signInWithGoogle)}
+              >
+                Continue with Google (demo)
+              </button>
+              {!isSignup && (
+                <>
+                  {" · "}
+                  <button type="button" onClick={forgot}>
+                    Forgot password?
+                  </button>
+                </>
+              )}
+            </p>
+          )}
+
           <div className="auth-footnote">
             <span className="auth-lock">⌑</span>
             {isStudent
-              ? "Student access is a local demo; use your usual email to continue."
+              ? "Demo account, saved only in this browser."
               : "Administrator credentials are checked securely on the server."}
           </div>
 
