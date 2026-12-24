@@ -1,0 +1,201 @@
+/* Admin + University dashboard */
+.dash {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: calc(100vh - var(--hd-h));
+  background: var(--bg);
+}
+.dash-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px 16px;
+  background: #fff;
+  border-right: 1px solid var(--b);
+}
+.dash-side small {
+  display: block;
+  color: var(--m);
+  overflow-wrap: anywhere;
+}
+.dash-side nav {
+  display: grid;
+  gap: 4px;
+}
+.dash-side button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: none;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--m);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dash-side button:hover,
+.dash-side button.on {
+  background: var(--tint);
+  color: var(--navy);
+}
+.dash-side em {
+  font-style: normal;
+  font-size: 0.75rem;
+  background: var(--orange);
+  color: #fff;
+  border-radius: 99px;
+  padding: 0 8px;
+}
+.dash-side .dash-out {
+  margin-top: auto;
+}
+.dash-body {
+  padding: 28px clamp(16px, 4vw, 40px) 72px;
+  max-width: 1080px;
+  width: 100%;
+}
+.dash-body > h1 {
+  font-size: 1.6rem;
+  margin: 0 0 20px;
+}
+.dash .admin-section {
+  margin: 0 0 16px;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid var(--b);
+  border-radius: 14px;
+}
+.dash .request-list {
+  display: grid;
+  gap: 10px;
+}
+.dash .request-card {
+  padding: 16px;
+  border: 1px solid var(--b);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+.dash-stats button {
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--b);
+  border-radius: 14px;
+  padding: 20px;
+  font: inherit;
+  cursor: pointer;
+}
+.dash-stats b {
+  display: block;
+  font-size: 1.7rem;
+  color: var(--navy);
+}
+.dash-note {
+  color: var(--m);
+  font-size: 0.85rem;
+}
+.dash-check {
+  list-style: none;
+  padding: 0;
+}
+.dash-check li {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--b);
+}
+.dash-check span {
+  color: var(--orange-d);
+}
+.dash-check .done span {
+  color: #16794a;
+}
+body:has(.dash) footer {
+  display: none;
+}
+@media (max-width: 760px) {
+  .dash {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dash-side {
+    gap: 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--b);
+  }
+  .dash-side nav {
+    display: flex;
+    overflow-x: auto;
+  }
+}
+
+/* University portal: sign in / register */
+.portal-wrap {
+  min-height: calc(100vh - var(--hd-h));
+  background: linear-gradient(180deg, var(--navy) 0 260px, var(--bg) 260px);
+  padding: 48px 16px 72px;
+}
+.portal-wrap .university-card {
+  width: min(620px, 100%);
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--b);
+  border-radius: 24px;
+  padding: clamp(22px, 5vw, 40px);
+  box-shadow: 0 24px 60px rgb(11 42 91 / 0.18);
+}
+.university-card .role-tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+  padding: 6px;
+  background: var(--bg2);
+  border-radius: 14px;
+}
+.university-card .role-tabs button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px;
+}
+
+/* Dono portal forms */
+.university-card form.stack,
+.dash form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+.university-card form.stack > :is(button, p, div),
+.dash form > button {
+  grid-column: 1 / -1;
+}
+.university-card label,
+.dash form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+.university-card :is(input:not([type="file"]), select, textarea),
+.dash form :is(input, select, textarea) {
+  width: 100%;
+  border: 1px solid var(--b);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--bg);
+  font: inherit;
+  font-weight: 400;
+}
+.university-card :is(input, select, textarea):focus,
+.dash form :is(input, select, textarea):focus {
+  outline: 2px solid var(--orange);
+  background: #fff;
+}

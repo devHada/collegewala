@@ -1,0 +1,145 @@
+/* Site-wide cleanup: faltu decoration hatao, toote hue hisse theek karo */
+.hero-backdrop-type,
+.exam-hero:after {
+  display: none !important;
+}
+
+/* Card pe aadha kata logo box hatao; detail page pe saaf rakho */
+.ph .logo2 {
+  display: none;
+}
+
+/* College detail: naam banner ke neeche, saaf padhne layak */
+.dh {
+  margin-top: 0;
+  padding-top: 20px;
+  align-items: center;
+}
+.dh h1 {
+  color: var(--navy);
+  text-shadow: none;
+  font-size: clamp(24px, 3vw, 34px);
+  margin: 0 0 4px;
+}
+.dh > div:nth-child(2) > .m {
+  color: var(--m);
+  text-shadow: none;
+}
+
+/* University portal ki heading */
+.university-card h1 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  line-height: 1.2;
+}
+
+/* Forms aur buttons ka ek jaisa focus */
+:is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* ---------- Professional pass ---------- */
+:root {
+  --r: 10px;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.btn,
+.ghost {
+  border-radius: var(--r) !important;
+  box-shadow: none !important;
+  font-weight: 600;
+}
+.admin-section,
+.request-card,
+.empty-panel,
+.dash-stats button {
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgb(11 42 91 / 0.06);
+}
+
+/* Panels */
+.dash {
+  font-family: Manrope, system-ui, sans-serif;
+}
+.dash :is(h1, h2, h3, .dash-stats b) {
+  font-family: Manrope, system-ui, sans-serif;
+}
+.dash h2 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+.dash h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+.dash .section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.dash .request-tools input {
+  min-height: 42px;
+  border: 1px solid var(--b);
+  border-radius: var(--r);
+  padding: 0 14px;
+  width: min(340px, 100%);
+}
+.dash .request-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.dash-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.dash-cols small {
+  color: var(--m);
+}
+.cur {
+  display: none !important;
+}
+body:has(.dash) .aib {
+  display: none !important;
+}
+
+/* College page editor */
+.dash form.page-editor {
+  display: block;
+}
+.page-editor summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.page-editor label {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+}
+.page-editor small {
+  color: var(--m);
+  font-weight: 400;
+}
+.page-editor textarea {
+  resize: vertical;
+}
+.page-save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}

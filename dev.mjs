@@ -22,6 +22,10 @@ const api = {
         return res.status(404).json({ error: "API route not found." });
       req.query = Object.fromEntries(url.searchParams);
       try {
+        // Vercel jaisa req.body: warna login, AI aur Groq key ko khali data milta hai
+        const chunks = [];
+        for await (const chunk of req) chunks.push(chunk);
+        req.body = Buffer.concat(chunks).toString("utf8");
         const mod = await import(pathToFileURL(file).href);
         await mod.default(req, res);
       } catch (e) {

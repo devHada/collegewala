@@ -1,5 +1,7 @@
 // src/pages/UniversityPortal.jsx
 import React, { useState } from "react";
+import DashboardShell from "../admin/DashboardShell.jsx";
+import PageEditor from "../admin/PageEditor.jsx";
 import { useStore } from "../store.jsx";
 import {
   submitUniversityRequest,
@@ -41,6 +43,7 @@ export default function UniversityPortal() {
   const [code, setCode] = useState("");
   const [university, setUniversity] = useState(() => getUniversitySession());
   const [saved, setSaved] = useState(false);
+  const [tab, setTab] = useState("overview");
 
   function switchMode(next) {
     setMode(next);
@@ -141,111 +144,144 @@ export default function UniversityPortal() {
   if (university) {
     const photos = university.photos || [];
     return (
-      <main className="admin-page university-dashboard">
-        <div className="admin-heading">
-          <div>
-            <span className="eyebrow">
-              University portal · approved listing
-            </span>
-            <h1>{university.name}</h1>
-            <p>
-              Manage this demo profile on this browser. Changes appear on the
-              CollegeWalle listing here.
-            </p>
-          </div>
-          <button className="ghost sm" onClick={logout}>
-            Sign out
-          </button>
-        </div>
-
-        <div className="portal-local-note">
-          Demo mode: profile and photos are stored only in this browser’s
-          localStorage.
-        </div>
+      <DashboardShell
+        title={university.name}
+        subtitle="University portal"
+        tabs={[
+          ["overview", "Overview"],
+          ["profile", "Profile"],
+          ["page", "College page"],
+          ["photos", "Campus photos"],
+        ]}
+        active={tab}
+        onTab={setTab}
+        onLogout={logout}
+      >
         {error && <p className="form-error">{error}</p>}
 
-        <section className="admin-section">
-          <div className="section-head">
-            <h2>Profile details</h2>
-            <span>{saved ? "Saved ✓" : "Approved listing"}</span>
-          </div>
-          {/* key forces inputs to reset if the profile changes underneath */}
-          <form
-            key={university.id}
-            className="stack university-edit"
-            onSubmit={saveProfile}
-          >
-            <label>
-              University name
-              <input name="name" required defaultValue={university.name} />
-            </label>
-            <label>
-              City / State
-              <input name="city" required defaultValue={university.city} />
-            </label>
-            <label>
-              Official website
-              <input
-                name="site"
-                required
-                type="url"
-                defaultValue={university.site}
-              />
-            </label>
-            <label>
-              Study area
-              <input name="stream" defaultValue={university.stream} />
-            </label>
-            <label>
-              Featured programmes
-              <input name="courses" defaultValue={university.courses} />
-            </label>
-            <button className="btn">Save profile changes</button>
-          </form>
-        </section>
-
-        <section className="admin-section">
-          <div className="section-head">
-            <div>
-              <h2>Campus photos</h2>
-              <span>
-                Demo uploads · up to {MAX_PHOTOS} images · stored in this
-                browser
-              </span>
-            </div>
-            <label className="btn sm photo-upload">
-              Add photos
-              <input
-                type="file"
-                accept="image/*"
-                multiple
-                onChange={addPhotos}
-                disabled={photos.length >= MAX_PHOTOS}
-              />
-            </label>
-          </div>
-          {!photos.length ? (
-            <div className="empty-panel">
-              No demo photos yet. Add a few campus images to preview the
-              listing.
-            </div>
-          ) : (
-            <div className="university-photo-grid">
-              {photos.map((photo, i) => (
-                <article key={`${photo.name}-${i}`}>
-                  <img
-                    src={photo.src}
-                    alt={photo.name || "University campus"}
-                  />
-                  <button className="ghost sm" onClick={() => removePhoto(i)}>
-                    Remove
-                  </button>
-                </article>
+        {tab === "overview" && (
+          <section className="admin-section">
+            <h2>Listing checklist</h2>
+            <ul className="dash-check">
+              {[
+                ["Name", university.name],
+                ["City", university.city],
+                ["Website", university.site],
+                ["Study area", university.stream],
+                ["Programmes", university.courses],
+                ["Campus photos", university.photos?.length],
+              ].map(([label, done]) => (
+                <li key={label} className={done ? "done" : ""}>
+                  {label}
+                  <span>{done ? "Added" : "Missing"}</span>
+                </li>
               ))}
+            </ul>
+            <button
+              type="button"
+              className="btn sm"
+              onClick={() => setTab("profile")}
+            >
+              Edit profile
+            </button>
+          </section>
+        )}
+
+        {tab === "page" && (
+          <PageEditor
+            page={university.page}
+            onSave={(page) =>
+              setUniversity(updateUniversityRequest(university.id, { page }))
+            }
+          />
+        )}
+
+        {tab === "profile" && (
+          <section className="admin-section">
+            <div className="section-head">
+              <h2>Profile details</h2>
+              <span>{saved ? "Saved ✓" : "Approved listing"}</span>
             </div>
-          )}
-        </section>
-      </main>
+            {/* key forces inputs to reset if the profile changes underneath */}
+            <form
+              key={university.id}
+              className="stack university-edit"
+              onSubmit={saveProfile}
+            >
+              <label>
+                University name
+                <input name="name" required defaultValue={university.name} />
+              </label>
+              <label>
+                City / State
+                <input name="city" required defaultValue={university.city} />
+              </label>
+              <label>
+                Official website
+                <input
+                  name="site"
+                  required
+                  type="url"
+                  defaultValue={university.site}
+                />
+              </label>
+              <label>
+                Study area
+                <input name="stream" defaultValue={university.stream} />
+              </label>
+              <label>
+                Featured programmes
+                <input name="courses" defaultValue={university.courses} />
+              </label>
+              <button className="btn">Save profile changes</button>
+            </form>
+          </section>
+        )}
+
+        {tab === "photos" && (
+          <section className="admin-section">
+            <div className="section-head">
+              <div>
+                <h2>Campus photos</h2>
+                <span>
+                  Demo uploads · up to {MAX_PHOTOS} images · stored in this
+                  browser
+                </span>
+              </div>
+              <label className="btn sm photo-upload">
+                Add photos
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={addPhotos}
+                  disabled={photos.length >= MAX_PHOTOS}
+                />
+              </label>
+            </div>
+            {!photos.length ? (
+              <div className="empty-panel">
+                No demo photos yet. Add a few campus images to preview the
+                listing.
+              </div>
+            ) : (
+              <div className="university-photo-grid">
+                {photos.map((photo, i) => (
+                  <article key={`${photo.name}-${i}`}>
+                    <img
+                      src={photo.src}
+                      alt={photo.name || "University campus"}
+                    />
+                    <button className="ghost sm" onClick={() => removePhoto(i)}>
+                      Remove
+                    </button>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
+      </DashboardShell>
     );
   }
 

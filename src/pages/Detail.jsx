@@ -106,7 +106,7 @@ function InternationalDetail({ college: c }) {
 
 function Body({ c, tab, setTab }) {
   const { compare, toggle } = useStore();
-  const d = details(c),
+  const d = { ...details(c), ...c.custom },
     w = useWiki(c.name),
     g = useGallery(c.name);
   const added = compare.some((x) => x.id === c.id);
@@ -188,10 +188,11 @@ function Body({ c, tab, setTab }) {
                 <div className="card">
                   <h3>About {c.short || c.name}</h3>
                   <p>
-                    {w?.extract ||
+                    {c.about ||
+                      w?.extract ||
                       `${c.name} is listed under ${c.stream} in ${place(c)}.`}
                   </p>
-                  {w?.extract && w.url && (
+                  {!c.about && w?.extract && w.url && (
                     <small className="m">
                       Source:{" "}
                       <a href={w.url} target="_blank" rel="noreferrer">
