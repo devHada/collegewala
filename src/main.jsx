@@ -9,6 +9,8 @@ import "./styles.css";
 import "./tw.css";
 import "./panels.css";
 import "./polish.css";
+import "./admin/admin.css";
+import "./portal/portal.css";
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
     <StoreProvider>

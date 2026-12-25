@@ -1,56 +1,88 @@
-const lines = (v) =>
-  v
-    .split("\n")
-    .map((s) => s.trim())
-    .filter(Boolean);
-const cells = (v) => lines(v).map((l) => l.split("|").map((s) => s.trim()));
-
-// [key, label, hint, rows]
-export const GROUPS = {
-  Overview: [
-    ["about", "About your university", "", 5],
-    ["est", "Established year", "", 1],
-    ["fees", "Total fees (₹ lakh)", "", 1],
-  ],
-  Courses: [
+// College page ke sections. Field: [key, label, type, placeholder]
+export const SECTIONS = [
+  [
+    "About",
     [
-      "courses",
-      "Courses",
-      "One per line: Course | Duration | Eligibility | Fee in lakh",
-      8,
+      [
+        "about",
+        "About your university",
+        "area",
+        "Campus, history, what you are known for",
+      ],
+      ["est", "Established year", "number", "1998"],
+      ["fees", "Total fees (₹ lakh)", "number", "4.5"],
     ],
   ],
-  Admission: [
-    ["exam", "Entrance exam", "", 1],
-    ["elig", "Eligibility", "", 1],
-    ["steps", "Admission steps", "One step per line", 5],
+  ["Courses", [["courses", "Courses", "courses"]]],
+  [
+    "Admission",
+    [
+      ["exam", "Entrance exam", "text", "JEE Main"],
+      ["elig", "Eligibility", "text", "12th pass with 60%"],
+      ["steps", "Admission steps (one per line)", "lines", "Apply online"],
+    ],
   ],
-  Placements: [
-    ["avg", "Average package (LPA)", "", 1],
-    ["high", "Highest package (LPA)", "", 1],
-    ["rate", "Placement rate (%)", "", 1],
-    ["rec", "Top recruiters", "One per line", 5],
+  [
+    "Placements",
+    [
+      ["avg", "Average package (LPA)", "number", "6.5"],
+      ["high", "Highest package (LPA)", "number", "24"],
+      ["rate", "Placement rate (%)", "number", "85"],
+      ["rec", "Top recruiters (one per line)", "lines", "Company name"],
+    ],
   ],
-  Scholarships: [["scholarship", "Scholarships", "", 4]],
-  FAQs: [["faqs", "Questions", "One per line: Question | Answer", 8]],
-};
+  [
+    "Scholarships",
+    [["scholarship", "Scholarships", "area", "Who gets it and how much"]],
+  ],
+  ["FAQs", [["faqs", "Common questions", "faqs"]]],
+];
 
-export function parse(key, v) {
-  if (key === "courses")
-    return cells(v).map(([n, dur = "", el = "", fee = ""]) => ({
-      n,
-      dur,
-      el,
-      fee: Number(fee) || null,
-    }));
-  if (key === "faqs") return cells(v).map(([q, ...a]) => [q, a.join(" | ")]);
-  if (key === "steps" || key === "rec") return lines(v);
-  return v.trim();
-}
-export function format(key, v) {
-  if (!v) return "";
-  if (key === "courses")
-    return v.map((c) => [c.n, c.dur, c.el, c.fee ?? ""].join(" | ")).join("\n");
-  if (key === "faqs") return v.map((f) => f.join(" | ")).join("\n");
-  return Array.isArray(v) ? v.join("\n") : String(v);
-}
+const FIELDS = SECTIONS.flatMap(([, fields]) => fields);
+
+export const toDraft = (page = {}) =>
+  Object.fromEntries(
+    FIELDS.map(([k, , type]) => {
+      const v = page[k];
+      if (type === "courses")
+        return [k, (v || []).map((c) => ({ ...c, fee: c.fee ?? "" }))];
+      if (type === "faqs") return [k, (v || []).map(([q, a]) => ({ q, a }))];
+      if (type === "lines") return [k, (v || []).join("\n")];
+      return [k, v ?? ""];
+    }),
+  );
+
+export const toPage = (draft) =>
+  Object.fromEntries(
+    FIELDS.map(([k, , type]) => {
+      const v = draft[k];
+      if (type === "courses")
+        return [
+          k,
+          v
+            .filter((c) => c.n?.trim())
+            .map((c) => ({ ...c, fee: Number(c.fee) || null })),
+        ];
+      if (type === "faqs")
+        return [
+          k,
+          v
+            .filter((f) => f.q?.trim())
+            .map((f) => [f.q.trim(), (f.a || "").trim()]),
+        ];
+      if (type === "lines")
+        return [
+          k,
+          v
+            .split("\n")
+            .map((s) => s.trim())
+            .filter(Boolean),
+        ];
+      return [k, String(v).trim()];
+    }),
+  );
+
+export const isDone = (fields, draft) =>
+  fields.some(([k]) =>
+    Array.isArray(draft[k]) ? draft[k].length : String(draft[k]).trim(),
+  );

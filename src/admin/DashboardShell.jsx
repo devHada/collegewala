@@ -3,6 +3,7 @@ import React from "react";
 export default function DashboardShell({
   title,
   subtitle,
+  logo,
   tabs,
   active,
   onTab,
@@ -12,7 +13,8 @@ export default function DashboardShell({
   return (
     <main className="dash">
       <aside className="dash-side">
-        <div>
+        <div className="dash-brand">
+          {logo && <img className="dash-logo" src={logo} alt="" />}
           <b>{title}</b>
           <small>{subtitle}</small>
         </div>
@@ -22,6 +24,7 @@ export default function DashboardShell({
               key={id}
               type="button"
               className={id === active ? "on" : ""}
+              aria-current={id === active ? "page" : undefined}
               onClick={() => onTab(id)}
             >
               {label}

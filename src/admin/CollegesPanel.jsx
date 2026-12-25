@@ -19,6 +19,11 @@ export default function CollegesPanel() {
       return window.alert("This college already exists.");
     commit([{ ...c, id }, ...rows]);
   };
+  const toggle = (id) =>
+    commit(rows.map((r) => (r.id === id ? { ...r, hidden: !r.hidden } : r)));
+  const remove = (c) =>
+    window.confirm(`Delete ${c.name}?`) &&
+    commit(rows.filter((r) => r.id !== c.id));
   const shown = rows.filter((c) =>
     `${c.name} ${c.city} ${c.stream}`
       .toLowerCase()
@@ -27,22 +32,16 @@ export default function CollegesPanel() {
 
   return (
     <section className="admin-section">
-      <div className="section-head">
-        <div>
-          <h2>Colleges</h2>
-          <span>{rows.length} total · refresh the site to see changes</span>
-        </div>
-        <button className="btn sm" onClick={() => setEdit({})}>
-          Add college
-        </button>
-      </div>
-      <div className="request-tools">
+      <div className="dash-toolbar">
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search colleges"
+          placeholder="Search name, city or stream"
           aria-label="Search colleges"
         />
+        <button type="button" className="btn sm" onClick={() => setEdit({})}>
+          Add college
+        </button>
       </div>
       {edit && (
         <CollegeForm
@@ -52,45 +51,55 @@ export default function CollegesPanel() {
           onCancel={() => setEdit(null)}
         />
       )}
-      <div className="request-list">
-        {shown.map((c) => (
-          <article className="request-card" key={c.id}>
-            <h3>
-              {c.name}
-              {c.hidden ? " (hidden)" : ""}
-            </h3>
-            <p>
-              {c.city} · {c.stream} · ₹{c.fees} lakh
-            </p>
-            <div className="request-actions">
-              <button className="ghost sm" onClick={() => setEdit(c)}>
-                Edit
-              </button>
-              <button
-                className="ghost sm"
-                onClick={() =>
-                  commit(
-                    rows.map((r) =>
-                      r.id === c.id ? { ...r, hidden: !r.hidden } : r,
-                    ),
-                  )
-                }
-              >
-                {c.hidden ? "Show" : "Hide"}
-              </button>
-              <button
-                className="ghost sm"
-                onClick={() =>
-                  window.confirm(`Delete ${c.name}?`) &&
-                  commit(rows.filter((r) => r.id !== c.id))
-                }
-              >
-                Delete
-              </button>
-            </div>
-          </article>
-        ))}
+      <div className="dash-table">
+        <table>
+          <thead>
+            <tr>
+              <th>College</th>
+              <th>Stream</th>
+              <th>Fees</th>
+              <th>Status</th>
+              <th aria-label="Actions" />
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((c) => (
+              <tr key={c.id}>
+                <td>
+                  <b>{c.name}</b>
+                  <small>{c.city}</small>
+                </td>
+                <td>{c.stream}</td>
+                <td>₹{c.fees} lakh</td>
+                <td>
+                  <span className={c.hidden ? "pill off" : "pill"}>
+                    {c.hidden ? "Hidden" : "Live"}
+                  </span>
+                </td>
+                <td className="row-actions">
+                  <button type="button" onClick={() => setEdit(c)}>
+                    Edit
+                  </button>
+                  <button type="button" onClick={() => toggle(c.id)}>
+                    {c.hidden ? "Show" : "Hide"}
+                  </button>
+                  <button
+                    type="button"
+                    className="danger"
+                    onClick={() => remove(c)}
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
+      <p className="dash-note">
+        {shown.length} of {rows.length} colleges. Refresh the site to see
+        changes.
+      </p>
     </section>
   );
 }

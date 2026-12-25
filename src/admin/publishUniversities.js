@@ -34,6 +34,7 @@ for (const u of getApprovedUniversityRequests()) {
       fees: Number(fees),
       est: Number(est),
       photos: u.photos,
+      logo: u.logo,
     }),
   );
   college.custom = clean(custom);

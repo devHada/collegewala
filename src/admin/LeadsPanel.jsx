@@ -17,32 +17,56 @@ export default function LeadsPanel() {
     localStorage.setItem(KEY, JSON.stringify(next));
     setLeads(next);
   };
+  if (!leads.length)
+    return (
+      <div className="empty-panel">
+        No leads yet. They appear here when a student uses Apply Now.
+      </div>
+    );
   return (
     <section className="admin-section">
-      <div className="section-head">
-        <h2>Apply leads</h2>
-        <span>{leads.length} in this browser</span>
-      </div>
-      {!leads.length && <div className="empty-panel">No leads yet.</div>}
-      <div className="request-list">
-        {leads.map(({ at, ...lead }, i) => (
-          <article className="request-card" key={`${at}-${i}`}>
-            {Object.entries(lead).map(
-              ([k, v]) =>
-                v && (
-                  <p key={k}>
-                    <b>{k}:</b> {v}
-                  </p>
-                ),
-            )}
-            <small>{at && new Date(at).toLocaleString()}</small>
-            <div className="request-actions">
-              <button className="ghost sm" onClick={() => remove(i)}>
-                Delete
-              </button>
-            </div>
-          </article>
-        ))}
+      <div className="dash-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Details</th>
+              <th>Received</th>
+              <th aria-label="Actions" />
+            </tr>
+          </thead>
+          <tbody>
+            {leads
+              .map(({ at, name, phone, email, ...rest }, i) => (
+                <tr key={`${at}-${i}`}>
+                  <td>
+                    <b>{name || "No name"}</b>
+                    <small>{[phone, email].filter(Boolean).join(", ")}</small>
+                  </td>
+                  <td>
+                    {Object.entries(rest)
+                      .filter(([, v]) => v)
+                      .map(([k, v]) => (
+                        <small key={k}>
+                          {k}: {String(v)}
+                        </small>
+                      ))}
+                  </td>
+                  <td>{at ? new Date(at).toLocaleString() : "Unknown"}</td>
+                  <td className="row-actions">
+                    <button
+                      type="button"
+                      className="danger"
+                      onClick={() => remove(i)}
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))
+              .reverse()}
+          </tbody>
+        </table>
       </div>
     </section>
   );

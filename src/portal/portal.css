@@ -1,0 +1,186 @@
+/* University portal: editor, rows, photos */
+.section-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--b);
+}
+.section-tabs button {
+  border: 0;
+  background: none;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--m);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.section-tabs button.on {
+  color: var(--navy);
+  border-bottom-color: var(--orange);
+}
+.section-tabs span {
+  margin-left: 6px;
+  color: #16794a;
+}
+.dash .editor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.dash .page-editor .editor-grid label {
+  margin: 0;
+  align-content: start;
+}
+.editor-grid > :is(.wide, .rows) {
+  grid-column: 1 / -1;
+}
+.rows {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.row-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  width: 100%;
+  padding: 14px;
+  background: var(--bg);
+  border: 1px solid var(--b);
+  border-radius: 12px;
+}
+.row-card .col-q,
+.row-card .col-a {
+  grid-column: 1 / -1;
+}
+.dash .row-card input {
+  background: #fff;
+}
+.row-remove {
+  grid-column: 1 / -1;
+  justify-self: end;
+  border: 0;
+  background: none;
+  color: #b42318;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.page-save {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 0;
+  background: var(--bg);
+}
+.listing-progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--orange);
+}
+.dash .dash-check li {
+  align-items: center;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+.photo-grid figure {
+  margin: 0;
+}
+.photo-grid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.photo-grid figcaption {
+  display: flex;
+  justify-content: space-between;
+}
+.photo-grid figcaption button {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+}
+.photo-add {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border: 2px dashed var(--b);
+  border-radius: 10px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+}
+.photo-add input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.photo-add:focus-within {
+  outline: 2px solid var(--orange);
+}
+.dash .logo-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.logo-preview {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border: 1px solid var(--b);
+  border-radius: 12px;
+  color: var(--m);
+}
+.logo-preview img {
+  max-width: 88%;
+  max-height: 88%;
+  object-fit: contain;
+}
+.logo-pick {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+.logo-pick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.logo-pick:focus-within {
+  outline: 2px solid var(--orange);
+}
+.logo-remove {
+  border: 0;
+  background: none;
+  margin-left: 10px;
+  color: #b42318;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+/* Sidebar logo: safed box taaki dark background pe bhi saaf dikhe */
+.dash-logo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 10px;
+  padding: 6px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 12px;
+}
