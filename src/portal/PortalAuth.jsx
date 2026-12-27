@@ -90,8 +90,8 @@ export default function PortalAuth({ initialMode, onSignIn }) {
           <>
             <h1>Manage your university profile.</h1>
             <p>
-              Use the email submitted for review and the access code shown in
-              the Admin panel after approval.
+              Use the email submitted for review and the access code we email
+              you after approval.
             </p>
             <form className="stack" onSubmit={login}>
               <label>
@@ -129,9 +129,8 @@ export default function PortalAuth({ initialMode, onSignIn }) {
               <div className="success-note">
                 <b>Request received.</b>
                 <span>
-                  Your request is saved in this browser. Once approved, the
-                  Admin panel will show an access code for the University
-                  portal.
+                  Your request is saved in this browser. Once approved, your
+                  University portal access code will be sent to your email.
                 </span>
               </div>
             ) : (

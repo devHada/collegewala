@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import PortalCodeNote from "./PortalCodeNote.jsx";
 
 const FILTERS = ["All", "Pending review", "Approved"];
 
@@ -7,6 +8,8 @@ export default function RequestsPanel({
   listError,
   approve,
   issuePortalCode,
+  mail,
+  sendCode,
 }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("All");
@@ -117,14 +120,11 @@ export default function RequestsPanel({
 
               {x.status === "Approved" &&
                 (x.portalCode ? (
-                  <div className="portal-code-note">
-                    <span>University portal access code</span>
-                    <code>{x.portalCode}</code>
-                    <small>
-                      Share this with the verified university contact. Demo
-                      access is limited to this browser.
-                    </small>
-                  </div>
+                  <PortalCodeNote
+                    row={x}
+                    status={mail[x.id]}
+                    onSend={sendCode}
+                  />
                 ) : (
                   <div className="request-actions">
                     <button

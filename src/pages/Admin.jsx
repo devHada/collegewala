@@ -14,6 +14,7 @@ import AdminOverview from "../admin/AdminOverview.jsx";
 import GroqPanel from "../admin/GroqPanel.jsx";
 import CollegesPanel from "../admin/CollegesPanel.jsx";
 import LeadsPanel from "../admin/LeadsPanel.jsx";
+import { usePortalMail } from "../admin/usePortalMail.js";
 
 export default function Admin() {
   const { user, setUser } = useStore();
@@ -23,6 +24,8 @@ export default function Admin() {
   const [authorized, setAuthorized] = useState(null);
   const [groq, setGroq] = useState(false);
   const [listError, setListError] = useState("");
+
+  const { mail, sendCode } = usePortalMail(loadRequests);
 
   function loadRequests() {
     setListError("");
@@ -81,21 +84,20 @@ export default function Admin() {
     );
   }
 
-  function approve(id) {
+  // Approve ya code generate hote hi email chala jata hai
+  function updateAndMail(action, id) {
     try {
-      setList(approveUniversityRequest(id));
+      const rows = action(id);
+      setList(rows);
+      const row = rows.find((x) => String(x.id) === String(id));
+      if (row?.portalCode) sendCode(row);
     } catch (e) {
       setListError(e.message);
     }
   }
-
-  function issuePortalCode(id) {
-    try {
-      setList(generateUniversityPortalCode(id));
-    } catch (e) {
-      setListError(e.message);
-    }
-  }
+  const approve = (id) => updateAndMail(approveUniversityRequest, id);
+  const issuePortalCode = (id) =>
+    updateAndMail(generateUniversityPortalCode, id);
 
   const pending = list.filter((x) => x.status === "Pending review").length;
   const approved = list.length - pending;
@@ -129,6 +131,8 @@ export default function Admin() {
           listError={listError}
           approve={approve}
           issuePortalCode={issuePortalCode}
+          mail={mail}
+          sendCode={sendCode}
         />
       )}
       {tab === "colleges" && <CollegesPanel />}
