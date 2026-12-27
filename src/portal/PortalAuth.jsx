@@ -91,7 +91,8 @@ export default function PortalAuth({ initialMode, onSignIn }) {
             <h1>Manage your university profile.</h1>
             <p>
               Use the email submitted for review and the access code we email
-              you after approval.
+              you after approval, within 24–48 working hours. Check your Spam or
+              Junk folder too.
             </p>
             <form className="stack" onSubmit={login}>
               <label>
@@ -129,8 +130,10 @@ export default function PortalAuth({ initialMode, onSignIn }) {
               <div className="success-note">
                 <b>Request received.</b>
                 <span>
-                  Your request is saved in this browser. Once approved, your
-                  University portal access code will be sent to your email.
+                  Your request is saved in this browser. After approval, your
+                  access code will reach your email within 24–48 working hours.
+                  Please check your Spam or Junk folder too, and mark our mail
+                  as “Not spam”.
                 </span>
               </div>
             ) : (
